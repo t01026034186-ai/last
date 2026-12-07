@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 반 미술관 — 동물의 숲 감성 학급 전시 플랫폼</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans KR & Gaegu (따뜻한 손글씨/동물의 숲 느낌 포인트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- QRCode.js for QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+            hand: ['"Gaegu"', '"Noto Sans KR"', 'cursive']
+          },
+          colors: {
+            cream: '#FAF6EE',
+            parchment: '#F2E8D5',
+            wood: {
+              light: '#D4A373',
+              DEFAULT: '#A47148',
+              dark: '#6F4518'
+            },
+            leaf: {
+              light: '#D8F3DC',
+              DEFAULT: '#52B788',
+              dark: '#2D6A4F'
+            },
+            terracotta: '#E07A5F',
+            ink: '#3D312A'
+          },
+          boxShadow: {
+            'acnh': '0 6px 0 rgba(111, 69, 24, 0.14), 0 12px 24px rgba(61, 49, 42, 0.08)',
+            'acnh-sm': '0 3px 0 rgba(111, 69, 24, 0.14), 0 4px 10px rgba(61, 49, 42, 0.06)',
+            'frame-gold': 'inset 0 0 0 6px #E6B84C, inset 0 0 0 9px #B8862D, 0 10px 20px rgba(0,0,0,0.18)',
+            'frame-wood': 'inset 0 0 0 8px #9C6644, inset 0 0 0 10px #7F5539, 0 10px 20px rgba(0,0,0,0.16)',
+            'frame-black': 'inset 0 0 0 7px #2B2D42, inset 0 0 0 9px #141521, 0 10px 20px rgba(0,0,0,0.2)',
+            'frame-pastel': 'inset 0 0 0 8px #FBCFE8, inset 0 0 0 10px #F9A8D4, 0 8px 18px rgba(0,0,0,0.12)',
+            'frame-canvas': 'inset 0 0 0 4px #E7DFD3, 0 6px 14px rgba(0,0,0,0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #3D312A;
+      background-image:
+        radial-gradient(#E3D5C1 1.25px, transparent 1.25px),
+        radial-gradient(#E3D5C1 1.25px, #FAF6EE 1.25px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    .acnh-card {
+      background: #FFFDF9;
+      border: 2.5px solid #E5D5BE;
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 0 rgba(164, 113, 72, 0.14), 0 12px 24px rgba(61, 49, 42, 0.07);
+    }
+
+    .acnh-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .acnh-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .acnh-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    /* 전시장 벽면 스타일 */
+    .gallery-wall-warm {
+      background: linear-gradient(180deg, #FBF4E4 0%, #F3E5C8 76%, #C89B6E 76%, #B07D4F 100%);
+    }
+    .gallery-wall-mint {
+      background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 76%, #A47148 76%, #8B5A2B 100%);
+    }
+    .gallery-wall-sky {
+      background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 76%, #B5835A 76%, #966742 100%);
+    }
+    .gallery-wall-sunset {
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 76%, #A67B5B 76%, #855E42 100%);
+    }
+    .gallery-wall-lavender {
+      background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 76%, #9E7B6B 76%, #7D5E50 100%);
+    }
+
+    /* 액자 외곽 디자인 */
+    .artwork-frame-gold {
+      border: 8px solid #E5B547;
+      outline: 3px solid #B5831D;
+      background: #FFFDF8;
+      box-shadow: 0 10px 22px rgba(61, 49, 42, 0.22);
+    }
+    .artwork-frame-wood {
+      border: 9px solid #9C6644;
+      outline: 2px solid #6F4518;
+      background: #FFFDF8;
+      box-shadow: 0 10px 22px rgba(61, 49, 42, 0.2);
+    }
+    .artwork-frame-black {
+      border: 8px solid #2B2D42;
+      outline: 2px solid #11121D;
+      background: #FFFFFF;
+      box-shadow: 0 12px 24px rgba(20, 21, 33, 0.24);
+    }
+    .artwork-frame-pastel {
+      border: 9px solid #F9A8D4;
+      outline: 3px solid #FBCFE8;
+      background: #FFFDFE;
+      box-shadow: 0 9px 20px rgba(219, 39, 119, 0.14);
+    }
+    .artwork-frame-canvas {
+      border: 5px solid #EAE0D0;
+      outline: 2px solid #CBBBA4;
+      background: #FAF6EE;
+      box-shadow: 0 8px 16px rgba(61, 49, 42, 0.14);
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4ECE0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4B895;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8956A;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-leaf-light selection:text-leaf-dark">
+
+  <!-- 상단 네비게이션 & 실시간 연동 상태 바 -->
+  <header class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur border-b-2 border-[#E7D8C3] shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 브랜드 로고 -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.navigate('home')">
+        <div class="w-10 h-10 rounded-2xl bg-leaf flex items-center justify-center text-white text-xl shadow-acnh-sm select-none">
+          🌿
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-hand text-2xl font-bold text-ink leading-none">우리 반 미술관</span>
+            <span id="headerClassBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-wood-light/30 text-wood-dark border border-wood-light"></span>
+          </div>
+          <p class="text-[11px] text-ink/60 leading-tight mt-0.5">동물의 숲 감성 · 실시간 학급 전시 건물</p>
+        </div>
+      </div>
+
+      <!-- 실시간 상태 & 현재 접속 작가 표시 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 실시간 연결 인디케이터 -->
+        <button onclick="app.openSyncModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition acnh-btn bg-white border-[#E2D2BC] text-ink/80 hover:bg-cream" title="실시간 동기화 방식 및 설정 확인">
+          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="syncLabel">연결 준비 중</span>
+        </button>
+
+        <!-- 현재 접속 중인 내 작가 정보 -->
+        <div id="activeArtistPill" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-leaf-light/70 border border-leaf/40 text-xs font-bold text-leaf-dark">
+          <span id="activeArtistAvatarMini" class="w-6 h-6 rounded-full overflow-hidden inline-flex items-center justify-center bg-white"></span>
+          <span id="activeArtistNameMini">작가</span>
+          <button onclick="app.navigate('my-gallery')" class="underline ml-1 hover:text-ink">내 전시장</button>
+        </div>
+
+        <!-- 홈/모드 전환 버튼 -->
+        <button onclick="app.navigate('home')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-parchment hover:bg-[#E7D7BC] text-ink border border-[#D8C3A5] acnh-btn">
+          🏠 입구
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 토스트 / 알림 배너 -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-3 pointer-events-none"></div>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+    <!-- 동적으로 뷰가 렌더링됩니다 -->
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-[#FFFDF9] border-t border-[#E7D8C3] py-4 px-4 text-center text-xs text-ink/60 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>🍃 우리 반 미술관 — 교실 속 나만의 작은 전시회</span>
+      <span>모든 변경 사항은 실시간 클라우드(Firebase) 및 브라우저에 자동 저장됩니다.</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 1: 실시간 동기화 설정 / Firebase 연동 안내 모달                 -->
+  <!-- ===================================================================== -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="acnh-card max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#EADBC7] pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📡</span>
+          <h3 class="text-lg font-extrabold text-ink">실시간 기기 간 동기화 상태</h3>
+        </div>
+        <button onclick="app.closeSyncModal()" class="w-8 h-8 rounded-full bg-parchment hover:bg-[#E5D3B8] font-bold text-ink">✕</button>
+      </div>
+
+      <div id="syncModalStatusBox" class="p-4 rounded-2xl mb-4 text-sm"></div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-ink/80 leading-relaxed">
+        <p class="font-bold text-ink">💡 다른 기기(스마트폰, 태블릿, PC)와 실시간으로 같이 보려면?</p>
+        <ol class="list-decimal list-inside space-y-1.5 bg-cream p-4 rounded-2xl border border-[#EADBC7]">
+          <li><strong>실시간 클라우드 동기화(Firebase Realtime Database):</strong> 아래에 Firebase 웹 앱 설정(JSON 또는 <code>const firebaseConfig = { ... }</code> 복사본)과 <code>databaseURL</code>을 입력해 저장하면, 서로 다른 기기에서도 같은 학급코드로 접속 시 작가·작품·방명록이 실시간으로 동기화됩니다.</li>
+          <li><strong>같은 기기/브라우저 데모 모드:</strong> Firebase 설정이 없어도 현재 브라우저 저장소 및 BroadcastChannel을 통해 즉시 자동 저장되고 같은 브라우저 탭끼리 실시간 연동됩니다.</li>
+        </ol>
+
+        <div class="pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <label class="block text-xs font-bold text-ink">Firebase Config JSON (JSON 또는 JS 객체 붙여넣기 가능)</label>
+            <button type="button" onclick="app.fillSampleFirebaseTemplate()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-parchment hover:bg-[#E4D1B4] text-ink acnh-btn">
+              📋 양식 채우기
+            </button>
+          </div>
+          <textarea id="firebaseConfigInput" rows="7" placeholder='{
+  "apiKey": "YOUR_API_KEY",
+  "authDomain": "your-project.firebaseapp.com",
+  "databaseURL": "https://your-project-default-rtdb.firebaseio.com",
+  "projectId": "your-project",
+  "storageBucket": "your-project.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}' class="w-full rounded-xl border-2 border-[#DECBA8] bg-white p-3 font-mono text-xs focus:outline-none focus:border-leaf"></textarea>
+        </div>
+
+        <div id="syncDiagnosticsBox" class="p-3 rounded-xl bg-cream border border-[#EADBC7] text-xs space-y-1">
+          <!-- 실시간 연결 진단 정보 표시 -->
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+          <button type="button" onclick="app.runFirebaseConnectionTest()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 acnh-btn">
+            🧪 연결 테스트
+          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="app.copyCurrentFirebaseConfig()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-ink border border-[#DECBA8] hover:bg-parchment acnh-btn">
+              📄 설정 복사
+            </button>
+            <button type="button" onclick="app.clearFirebaseConfig()" class="px-4 py-2 rounded-xl text-xs font-bold bg-parchment text-ink hover:bg-[#E4D1B4] acnh-btn">
+              설정 초기화(데모 모드)
+            </button>
+            <button type="button" onclick="app.saveFirebaseConfigFromModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-leaf text-white hover:bg-leaf-dark acnh-btn shadow-acnh-sm">
+              Firebase 연결 저장
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 3: 작품 업로드 & 액자 선택 & 벽면 배치 모달                    -->
+  <!-- ===================================================================== -->
+  <div id="artworkModal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="acnh-card max-w-4xl w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#EADBC7] pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🖼️</span>
+          <div>
+            <h3 id="artworkModalTitle" class="text-lg sm:text-xl font-extrabold text-ink">작품 올리기 & 액자 설치</h3>
+            <p class="text-xs text-ink/60">카메라로 찍거나 사진 파일을 고른 뒤, 어울리는 액자와 벽면 위치를 선택하세요.</p>
+          </div>
+        </div>
+        <button onclick="app.closeArtworkModal()" class="w-9 h-9 rounded-full bg-parchment hover:bg-[#E5D3B8] font-bold text-ink">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측: 사진 업로드 + 액자 실시간 미리보기 -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <!-- 기기 카메라 촬영 -->
+            <label class="flex-1 min-w-[140px] cursor-pointer flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-terracotta text-white text-xs sm:text-sm font-bold hover:opacity-95 shadow-acnh-sm acnh-btn">
+              <span>📷 카메라로 촬영</span>
+              <input id="cameraFileInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="app.handleArtworkFileChange(event)" />
+            </label>
+            <!-- 앨범/파일 선택 -->
+            <label class="flex-1 min-w-[140px] cursor-pointer flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-wood text-white text-xs sm:text-sm font-bold hover:bg-wood-dark shadow-acnh-sm acnh-btn">
+              <span>🗂️ 그림 파일 선택</span>
+              <input id="galleryFileInput" type="file" accept="image/*" class="hidden" onchange="app.handleArtworkFileChange(event)" />
+            </label>
+          </div>
+
+          <!-- 액자 미리보기 스테이지 -->
+          <div class="rounded-3xl p-5 bg-gradient-to-b from-[#FBF4E4] to-[#E6D2B2] border-2 border-[#DEC7A4] flex flex-col items-center justify-center min-h-[260px]">
+            <div id="artworkPreviewFrame" class="artwork-frame-wood rounded-md p-2.5 bg-white max-w-[260px] w-full aspect-[4/3] flex items-center justify-center overflow-hidden">
+              <img id="artworkPreviewImg" src="" alt="작품 미리보기" class="hidden w-full h-full object-contain rounded-xs" />
+              <div id="artworkPreviewPlaceholder" class="text-center p-4 text-ink/50">
+                <div class="text-4xl mb-2">🖌️</div>
+                <p class="text-xs font-semibold">작품 사진을 선택하면<br/>선택한 액자 모양으로 보여요!</p>
+              </div>
+            </div>
+            <span id="selectedFrameBadge" class="mt-3 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-ink border border-[#DEC7A4]">
+              선택된 액자: 내추럴 원목 액자
+            </span>
+          </div>
+
+          <!-- 액자 스타일 선택 -->
+          <div>
+            <label class="block text-xs font-bold text-ink mb-2">1. 작품에 어울리는 액자 선택</label>
+            <div id="frameSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- JS로 렌더링 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 벽면 슬롯 선택 + 작품 제목 & 설명 -->
+        <div class="lg:col-span-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-ink mb-2">2. 전시장 벽면 위치 선택 (슬롯 1~6)</label>
+            <div id="slotSelectorGrid" class="grid grid-cols-3 gap-2">
+              <!-- JS로 렌더링 -->
+            </div>
+            <p class="text-[11px] text-ink/60 mt-1">이미 작품이 걸린 슬롯을 선택하면 해당 작품이 교체됩니다.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">3. 작품 제목 *</label>
+            <input id="artworkTitleInput" type="text" maxlength="30" placeholder="예: 비 온 뒤 숲속의 작은 집" class="w-full rounded-xl border-2 border-[#DECBA8] bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-leaf" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1">4. 작품 설명 (재료, 영감, 전하고 싶은 이야기)</label>
+            <textarea id="artworkDescInput" rows="4" maxlength="240" placeholder="예: 크레파스와 수채화로 그렸어요. 비가 그친 뒤 반짝이는 나뭇잎을 표현했습니다." class="w-full rounded-xl border-2 border-[#DECBA8] bg-white p-3.5 text-sm focus:outline-none focus:border-leaf"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-[#EADBC7] flex flex-wrap justify-end gap-2.5">
+            <button onclick="app.closeArtworkModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-parchment text-ink hover:bg-[#E4D1B4] acnh-btn">
+              취소
+            </button>
+            <button onclick="app.saveArtwork()" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-leaf text-white hover:bg-leaf-dark shadow-acnh-sm acnh-btn">
+              🖼️ 전시장 벽면에 걸기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 4: 작품 상세 감상 모달                                          -->
+  <!-- ===================================================================== -->
+  <div id="artworkDetailModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="acnh-card max-w-3xl w-full p-5 sm:p-7 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#EADBC7] pb-3 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🔍</span>
+          <span id="detailArtistTag" class="text-xs font-bold px-3 py-1 rounded-full bg-leaf-light text-leaf-dark"></span>
+        </div>
+        <button onclick="app.closeArtworkDetailModal()" class="w-9 h-9 rounded-full bg-parchment hover:bg-[#E5D3B8] font-bold text-ink">✕</button>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <div id="detailFrameBox" class="p-3 sm:p-4 bg-white rounded-md max-w-lg w-full flex items-center justify-center mb-5">
+          <img id="detailImg" src="" alt="작품 이미지" class="max-h-[48vh] w-auto object-contain rounded-xs" />
+        </div>
+
+        <!-- 액자 밑 작품 명패/캡션 -->
+        <div class="w-full max-w-lg bg-cream border-2 border-[#E3D1B6] rounded-2xl p-4 sm:p-5 text-center shadow-xs">
+          <h3 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-ink mb-2"></h3>
+          <p id="detailDesc" class="text-sm text-ink/80 whitespace-pre-line leading-relaxed"></p>
+          <div id="detailMeta" class="mt-3 pt-3 border-t border-[#EADBC7] flex items-center justify-between text-xs text-ink/55"></div>
+        </div>
+
+        <div id="detailOwnerActions" class="mt-4 flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 모달 5: 교사 학생 전시회 삭제 확인 모달                                -->
+  <!-- ===================================================================== -->
+  <div id="deleteArtistModal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="acnh-card max-w-md w-full p-6">
+      <div class="flex items-center gap-2.5 border-b border-[#EADBC7] pb-3 mb-4">
+        <span class="text-2xl">🗑️</span>
+        <div>
+          <h3 class="text-lg font-extrabold text-ink">학생 전시회 삭제 확인</h3>
+          <p class="text-xs text-ink/60">실수로 삭제하는 것을 방지하기 위해 한 번 더 확인합니다.</p>
+        </div>
+      </div>
+
+      <div id="deleteArtistSummaryBox" class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 mb-5 leading-relaxed">
+        <!-- 선택된 학생 전시회 요약 정보 렌더링 -->
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2.5">
+        <button type="button" onclick="app.closeDeleteArtistModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-ink hover:bg-[#E4D1B4] acnh-btn">
+          취소
+        </button>
+        <button id="confirmDeleteArtistBtn" type="button" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white hover:bg-rose-700 shadow-acnh-sm acnh-btn">
+          전시회 영구 삭제
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 전역 상수 & 동물의 숲 스타일 캐릭터 커스터마이징 데이터
+    // =========================================================================
+    const STORAGE_KEYS = {
+      FIREBASE_CONFIG: 'classroom_gallery_fb_config_v1',
+      LOCAL_DB: 'classroom_gallery_local_db_v1',
+      SESSION_STATE: 'classroom_gallery_session_v1'
+    };
+
+    const WALL_THEMES = [
+      { id: 'warm', name: '따뜻한 햇살 벽지', cssClass: 'gallery-wall-warm', swatch: '#F3E5C8' },
+      { id: 'mint', name: '숲속 민트 벽지', cssClass: 'gallery-wall-mint', swatch: '#D1FAE5' },
+      { id: 'sky', name: '하늘빛 바람 벽지', cssClass: 'gallery-wall-sky', swatch: '#DBEAFE' },
+      { id: 'sunset', name: '노을빛 살구 벽지', cssClass: 'gallery-wall-sunset', swatch: '#FFEDD5' },
+      { id: 'lavender', name: '라벤더 꿈 벽지', cssClass: 'gallery-wall-lavender', swatch: '#EDE9FE' }
+    ];
+
+    const FRAME_STYLES = [
+      { id: 'wood', name: '내추럴 원목 액자', frameClass: 'artwork-frame-wood', badgeColor: '#9C6644', desc: '따뜻한 나무 느낌' },
+      { id: 'gold', name: '클래식 골드 액자', frameClass: 'artwork-frame-gold', badgeColor: '#E5B547', desc: '특별한 명작 느낌' },
+      { id: 'black', name: '모던 블랙 액자', frameClass: 'artwork-frame-black', badgeColor: '#2B2D42', desc: '깔끔하고 세련된 느낌' },
+      { id: 'pastel', name: '러블리 파스텔 액자', frameClass: 'artwork-frame-pastel', badgeColor: '#F9A8D4', desc: '달콤하고 귀여운 느낌' },
+      { id: 'canvas', name: '심플 캔버스 테두리', frameClass: 'artwork-frame-canvas', badgeColor: '#D6C7B2', desc: '담백한 원화 느낌' }
+    ];
+
+    const CHAR_OPTIONS = {
+      faceShape: {
+        label: '얼굴형',
+        items: [
+          { id: 'round', name: '포동둥근형' },
+          { id: 'oval', name: '부드러운타원형' },
+          { id: 'chubby', name: '볼통통다람쥐형' }
+        ]
+      },
+      skinTone: {
+        label: '피부색',
+        items: [
+          { id: 'peach', name: '복숭아빛', color: '#FFE3CC' },
+          { id: 'honey', name: '꿀벌노랑', color: '#FFE8A3' },
+          { id: 'caramel', name: '카라멜브라운', color: '#D9A066' },
+          { id: 'cocoa', name: '초코브라운', color: '#9C6644' },
+          { id: 'milk', name: '우유빛', color: '#FFF6EC' }
+        ]
+      },
+      hair: {
+        label: '머리 스타일',
+        items: [
+          { id: 'puff', name: '몽글몽글 펌', color: '#6F4518' },
+          { id: 'bob', name: '단정 단발', color: '#3D2B1F' },
+          { id: 'twintail', name: '양갈래 새싹', color: '#E07A5F' },
+          { id: 'spiky', name: '발랄 삐죽머리', color: '#4A6FA5' },
+          { id: 'bun', name: '동글 똥머리', color: '#8C5A3C' }
+        ]
+      },
+      eyes: {
+        label: '눈 모양',
+        items: [
+          { id: 'dot', name: '동글반짝 눈' },
+          { id: 'happy', name: '방긋웃는 눈' },
+          { id: 'big', name: '초롱초롱 큰 눈' },
+          { id: 'wink', name: '윙크 눈' }
+        ]
+      },
+      nose: {
+        label: '코 모양',
+        items: [
+          { id: 'button', name: '콩알 단추코' },
+          { id: 'triangle', name: '여우/곰 세모코' },
+          { id: 'none', name: '심플 생략' }
+        ]
+      },
+      mouth: {
+        label: '입 모양',
+        items: [
+          { id: 'smile', name: '활짝 미소' },
+          { id: 'cat', name: '고양이 ㅅ입' },
+          { id: 'o', name: '귀여운 o입' }
+        ]
+      },
+      outfit: {
+        label: '옷 / 의상',
+        items: [
+          { id: 'overalls', name: '멜빵바지', color: '#52B788' },
+          { id: 'cardigan', name: '니트 가디건', color: '#E07A5F' },
+          { id: 'sailor', name: '세일러 셔츠', color: '#5B8FB9' },
+          { id: 'apron', name: '화가 앞치마', color: '#F2CC8F' }
+        ]
+      },
+      accessory: {
+        label: '액세서리',
+        items: [
+          { id: 'leaf_sprout', name: '머리 새싹', color: '#40916C' },
+          { id: 'beret', name: '화가 베레모', color: '#C94A4A' },
+          { id: 'glasses', name: '동글 안경', color: '#3D312A' },
+          { id: 'ribbon', name: '리본 핀', color: '#F472B6' },
+          { id: 'none', name: '없음', color: 'transparent' }
+        ]
+      },
+      bg: {
+        label: '캐릭터 배경',
+        items: [
+          { id: 'meadow', name: '초원 피크닉', from: '#D8F3DC', to: '#B7E4C7' },
+          { id: 'sunshine', name: '따뜻한 햇살', from: '#FFF3B0', to: '#FDE68A' },
+          { id: 'sky', name: '구름 한점 하늘', from: '#DBEAFE', to: '#BFDBFE' },
+          { id: 'blossom', name: '벚꽃 분홍', from: '#FCE7F3', to: '#FBCFE8' },
+          { id: 'starry', name: '포근한 라벤더', from: '#EDE9FE', to: '#DDD6FE' }
+        ]
+      }
+    };
+
+    function getDefaultCharacter() {
+      return {
+        faceShape: 'round',
+        skinTone: 'peach',
+        hair: 'puff',
+        eyes: 'dot',
+        nose: 'button',
+        mouth: 'cat',
+        outfit: 'overalls',
+        accessory: 'leaf_sprout',
+        bg: 'meadow'
+      };
+    }
+
+    // =========================================================================
+    // 2. 동물의 숲 스타일 SVG 아바타 렌더러
+    // =========================================================================
+    function renderCharacterSVG(charConfig = {}, sizeClass = 'w-full h-full') {
+      const c = { ...getDefaultCharacter(), ...(charConfig || {}) };
+      const skin = CHAR_OPTIONS.skinTone.items.find(x => x.id === c.skinTone) || CHAR_OPTIONS.skinTone.items[0];
+      const hair = CHAR_OPTIONS.hair.items.find(x => x.id === c.hair) || CHAR_OPTIONS.hair.items[0];
+      const outfit = CHAR_OPTIONS.outfit.items.find(x => x.id === c.outfit) || CHAR_OPTIONS.outfit.items[0];
+      const acc = CHAR_OPTIONS.accessory.items.find(x => x.id === c.accessory) || CHAR_OPTIONS.accessory.items[0];
+      const bg = CHAR_OPTIONS.bg.items.find(x => x.id === c.bg) || CHAR_OPTIONS.bg.items[0];
+
+      const gradId = 'bgGrad_' + Math.random().toString(36).slice(2, 8);
+
+      // 얼굴 외곽 경로
+      let faceSvg = '';
+      if (c.faceShape === 'chubby') {
+        faceSvg = `<path d="M45 68 C45 43, 115 43, 115 68 C123 76, 121 98, 108 105 C96 112, 64 112, 52 105 C39 98, 37 76, 45 68 Z" fill="${skin.color}" stroke="#3D312A" stroke-width="3.2"/>`;
+      } else if (c.faceShape === 'oval') {
+        faceSvg = `<ellipse cx="80" cy="78" rx="34" ry="38" fill="${skin.color}" stroke="#3D312A" stroke-width="3.2"/>`;
+      } else {
+        faceSvg = `<circle cx="80" cy="78" r="36" fill="${skin.color}" stroke="#3D312A" stroke-width="3.2"/>`;
+      }
+
+      // 귀 (동물의 숲 느낌 좌우 귀)
+      const earsSvg = `
+        <ellipse cx="46" cy="76" rx="10" ry="13" fill="${skin.color}" stroke="#3D312A" stroke-width="3"/>
+        <ellipse cx="114" cy="76" rx="10" ry="13" fill="${skin.color}" stroke="#3D312A" stroke-width="3"/>
+      `;
+
+      // 홍조
+      const blushSvg = `
+        <ellipse cx="58" cy="86" rx="6.5" ry="3.8" fill="#FF9AA2" opacity="0.65"/>
+        <ellipse cx="102" cy="86" rx="6.5" ry="3.8" fill="#FF9AA2" opacity="0.65"/>
+      `;
+
+      // 눈
+      let eyesSvg = '';
+      if (c.eyes === 'happy') {
+        eyesSvg = `
+          <path d="M58 76 Q65 68 72 76" fill="none" stroke="#2B211B" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M88 76 Q95 68 102 76" fill="none" stroke="#2B211B" stroke-width="3.4" stroke-linecap="round"/>
+        `;
+      } else if (c.eyes === 'big') {
+        eyesSvg = `
+          <circle cx="65" cy="75" r="7.5" fill="#2B211B"/>
+          <circle cx="62.5" cy="72.5" r="2.8" fill="#FFFFFF"/>
+          <circle cx="67.5" cy="77.5" r="1.3" fill="#FFFFFF"/>
+          <circle cx="95" cy="75" r="7.5" fill="#2B211B"/>
+          <circle cx="92.5" cy="72.5" r="2.8" fill="#FFFFFF"/>
+          <circle cx="97.5" cy="77.5" r="1.3" fill="#FFFFFF"/>
+        `;
+      } else if (c.eyes === 'wink') {
+        eyesSvg = `
+          <circle cx="65" cy="75" r="5.5" fill="#2B211B"/>
+          <circle cx="63.3" cy="73" r="2" fill="#FFFFFF"/>
+          <path d="M88 75 Q95 69 102 75" fill="none" stroke="#2B211B" stroke-width="3.2" stroke-linecap="round"/>
+        `;
+      } else {
+        eyesSvg = `
+          <circle cx="65" cy="75" r="5.2" fill="#2B211B"/>
+          <circle cx="63.4" cy="73.2" r="1.8" fill="#FFFFFF"/>
+          <circle cx="95" cy="75" r="5.2" fill="#2B211B"/>
+          <circle cx="93.4" cy="73.2" r="1.8" fill="#FFFFFF"/>
+        `;
+      }
+
+      // 코
+      let noseSvg = '';
+      if (c.nose === 'button') {
+        noseSvg = `<ellipse cx="80" cy="81" rx="4.2" ry="3" fill="#C98A63" stroke="#3D312A" stroke-width="2"/>`;
+      } else if (c.nose === 'triangle') {
+        noseSvg = `<path d="M76 79 L84 79 L80 84 Z" fill="#3D312A"/>`;
+      }
+
+      // 입
+      let mouthSvg = '';
+      if (c.mouth === 'cat') {
+        mouthSvg = `
+          <path d="M72 88 Q76 93 80 88 Q84 93 88 88" fill="none" stroke="#2B211B" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+      } else if (c.mouth === 'o') {
+        mouthSvg = `<circle cx="80" cy="90" r="4.2" fill="#E07A5F" stroke="#2B211B" stroke-width="2.4"/>`;
+      } else {
+        mouthSvg = `<path d="M72 87 Q80 95 88 87" fill="none" stroke="#2B211B" stroke-width="2.8" stroke-linecap="round"/>`;
+      }
+
+      // 헤어스타일
+      let hairBackSvg = '';
+      let hairFrontSvg = '';
+      if (c.hair === 'twintail') {
+        hairBackSvg = `
+          <circle cx="40" cy="64" r="14" fill="${hair.color}" stroke="#3D312A" stroke-width="2.8"/>
+          <circle cx="120" cy="64" r="14" fill="${hair.color}" stroke="#3D312A" stroke-width="2.8"/>
+        `;
+        hairFrontSvg = `
+          <path d="M46 64 C52 44, 108 44, 114 64 C102 55, 88 57, 80 63 C72 57, 58 55, 46 64 Z" fill="${hair.color}" stroke="#3D312A" stroke-width="2.6"/>
+        `;
+      } else if (c.hair === 'bun') {
+        hairBackSvg = `<circle cx="80" cy="36" r="13" fill="${hair.color}" stroke="#3D312A" stroke-width="2.8"/>`;
+        hairFrontSvg = `
+          <path d="M46 65 C52 46, 108 46, 114 65 C98 54, 62 54, 46 65 Z" fill="${hair.color}" stroke="#3D312A" stroke-width="2.6"/>
+        `;
+      } else if (c.hair === 'bob') {
+        hairBackSvg = `<path d="M42 74 C40 44, 120 44, 118 74 L115 92 L45 92 Z" fill="${hair.color}" stroke="#3D312A" stroke-width="2.8"/>`;
+        hairFrontSvg = `<path d="M46 65 C56 48, 104 48, 114 65 C98 56, 62 56, 46 65 Z" fill="${hair.color}" stroke="#3D312A" stroke-width="2.6"/>`;
+      } else if (c.hair === 'spiky') {
+        hairFrontSvg = `
+          <path d="M45 64 L52 44 L66 55 L80 39 L94 55 L108 44 L115 64 C98 54, 62 54, 45 64 Z" fill="${hair.color}" stroke="#3D312A" stroke-width="2.8" stroke-linejoin="round"/>
+        `;
+      } else {
+        // puff
+        hairFrontSvg = `
+          <path d="M45 66 C45 46, 64 42, 80 46 C96 42, 115 46, 115 66 C104 56, 90 58, 80 64 C70 58, 56 56, 45 66 Z" fill="${hair.color}" stroke="#3D312A" stroke-width="2.6"/>
+        `;
+      }
+
+      // 몸통 & 옷
+      const bodySvg = `
+        <path d="M44 148 C46 116, 114 116, 116 148 Z" fill="${outfit.color}" stroke="#3D312A" stroke-width="3"/>
+        <path d="M68 118 L80 132 L92 118" fill="#FFFFFF" stroke="#3D312A" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="80" cy="138" r="3" fill="#3D312A"/>
+      `;
+
+      // 액세서리
+      let accSvg = '';
+      if (c.accessory === 'leaf_sprout') {
+        accSvg = `
+          <path d="M80 44 C80 32, 88 26, 96 28 C94 36, 87 40, 80 44 Z" fill="#52B788" stroke="#2D6A4F" stroke-width="2.2"/>
+          <path d="M80 44 C75 34, 67 30, 61 33 C64 40, 72 43, 80 44 Z" fill="#74C69D" stroke="#2D6A4F" stroke-width="2.2"/>
+        `;
+      } else if (c.accessory === 'beret') {
+        accSvg = `
+          <ellipse cx="82" cy="44" rx="30" ry="11" transform="rotate(-8 82 44)" fill="#C94A4A" stroke="#3D312A" stroke-width="2.8"/>
+          <path d="M82 33 L85 27" stroke="#3D312A" stroke-width="3" stroke-linecap="round"/>
+        `;
+      } else if (c.accessory === 'glasses') {
+        accSvg = `
+          <circle cx="65" cy="75" r="10.5" fill="rgba(255,255,255,0.22)" stroke="#3D312A" stroke-width="2.6"/>
+          <circle cx="95" cy="75" r="10.5" fill="rgba(255,255,255,0.22)" stroke="#3D312A" stroke-width="2.6"/>
+          <line x1="75.5" y1="75" x2="84.5" y2="75" stroke="#3D312A" stroke-width="2.6"/>
+        `;
+      } else if (c.accessory === 'ribbon') {
+        accSvg = `
+          <path d="M98 46 L112 38 L110 53 Z" fill="#F472B6" stroke="#3D312A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M98 46 L85 39 L87 53 Z" fill="#F472B6" stroke="#3D312A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="98" cy="46" r="4" fill="#FBCFE8" stroke="#3D312A" stroke-width="2"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 160 160" class="${sizeClass} select-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${bg.from}"/>
+              <stop offset="100%" stop-color="${bg.to}"/>
+            </linearGradient>
+          </defs>
+          <rect width="160" height="160" fill="url(#${gradId})"/>
+          <circle cx="132" cy="28" r="14" fill="#FFFDF7" opacity="0.55"/>
+          <circle cx="28" cy="134" r="22" fill="#FFFDF7" opacity="0.35"/>
+          ${hairBackSvg}
+          ${bodySvg}
+          ${earsSvg}
+          ${faceSvg}
+          ${blushSvg}
+          ${eyesSvg}
+          ${noseSvg}
+          ${mouthSvg}
+          ${hairFrontSvg}
+          ${accSvg}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. 메인 애플리케이션 클래스 (상태, 실시간 동기화, UI 렌더링)
+    // =========================================================================
+    class ClassroomGalleryApp {
+      constructor() {
+        // 라우팅 상태: 'home' | 'teacher' | 'lobby' | 'my-gallery' | 'visit-gallery'
+        this.view = 'home';
+        this.classCode = '';
+        this.role = null; // 'teacher' | 'student'
+        this.myArtistId = null;
+        this.visitingArtistId = null;
+        this.lobbyFilter = 'all'; // 'all' | 'has_art'
+
+        // 학급 데이터 (샘플/예시 없음 — 처음 실행 시 0명, 0작품, 0방명록)
+        this.classData = this.createEmptyClassData('');
+
+        // 모달 편집용 임시 상태
+        this.editingArtistId = null;
+        this.pendingDeleteArtistId = null;
+        this.tempCharacter = getDefaultCharacter();
+        this.tempArtwork = {
+          editingId: null,
+          imageData: '',
+          frameStyle: 'wood',
+          slotIndex: 1,
+          title: '',
+          description: ''
+        };
+
+        // 실시간 동기화 상태
+        this.fb = {
+          enabled: false,
+          mode: 'demo', // 'demo' | 'rtdb_sdk' | 'rtdb_rest'
+          config: null,
+          app: null,
+          db: null,
+          auth: null,
+          unsubscribeRef: null,
+          restPollTimer: null,
+          lastSyncAt: null,
+          lastError: '',
+          statusText: '같은 기기/브라우저 데모 모드',
+          statusColor: 'bg-sky-500'
+        };
+        this.broadcastChannel = null;
+
+        this.init();
+      }
+
+      createEmptyClassData(code) {
+        return {
+          classCode: code,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          artists: [],      // { id, name, exhibitionTitle, bio, wallTheme, character, createdAt }
+          artworks: [],     // { id, artistId, artistName, title, description, imageData, frameStyle, slotIndex, createdAt }
+          guestbook: []     // { id, targetArtistId, authorArtistId, authorName, authorCharacter, message, createdAt }
+        };
+      }
+
+      async init() {
+        // BroadcastChannel 설정 (같은 브라우저 내 다른 탭/창 실시간 연동)
+        if ('BroadcastChannel' in window) {
+          this.broadcastChannel = new BroadcastChannel('classroom_gallery_bc_v1');
+          this.broadcastChannel.onmessage = (event) => {
+            const msg = event.data;
+            if (msg && msg.type === 'CLASS_UPDATE' && msg.classCode === this.classCode) {
+              this.classData = this.normalizeClassData(msg.data, this.classCode);
+              this.saveLocalClassData(this.classCode, this.classData);
+              this.renderCurrentView(true);
+            }
+          };
+        }
+
+        // URL 해시/쿼리에서 학급코드 자동 감지 (QR코드 스캔 시 진입 지원)
+        const urlParams = new URLSearchParams(window.location.search);
+        let hashCode = '';
+        if (window.location.hash && window.location.hash.startsWith('#class=')) {
+          hashCode = decodeURIComponent(window.location.hash.replace('#class=', '')).trim().toUpperCase();
+        }
+        const paramCode = (urlParams.get('class') || '').trim().toUpperCase();
+        const initialCodeFromUrl = paramCode || hashCode;
+
+        // 저장된 세션 불러오기
+        try {
+          const savedSession = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.SESSION_STATE) || 'null');
+          if (savedSession) {
+            this.classCode = savedSession.classCode || '';
+            this.role = savedSession.role || null;
+            this.myArtistId = savedSession.myArtistId || null;
+          }
+        } catch (e) {
+          console.warn('세션 로드 실패:', e);
+        }
+
+        // Firebase 설정 로드 및 초기화 시도
+        await this.initFirebaseIfConfigured();
+
+        if (initialCodeFromUrl) {
+          this.classCode = initialCodeFromUrl;
+          this.role = 'student';
+          this.saveSessionState();
+          await this.subscribeToClassCode(this.classCode);
+          this.view = 'lobby';
+          this.showToast(`QR/링크로 '${this.classCode}' 학급 미술관에 입장했습니다!`, 'success');
+        } else if (this.classCode) {
+          await this.subscribeToClassCode(this.classCode);
+          if (this.role === 'teacher') {
+            this.view = 'teacher';
+          } else if (this.role === 'student') {
+            this.view = 'lobby';
+          }
+        }
+
+        this.updateHeaderUI();
+        this.renderCurrentView();
+      }
+
+      saveSessionState() {
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.SESSION_STATE, JSON.stringify({
+            classCode: this.classCode,
+            role: this.role,
+            myArtistId: this.myArtistId
+          }));
+        } catch (e) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // Firebase 실시간 연동 관리 (Realtime Database SDK + REST 폴링으로 기기 간 동기화)
+      // -----------------------------------------------------------------------
+      parseFlexibleFirebaseConfig(rawInput) {
+        if (!rawInput || typeof rawInput !== 'string') {
+          throw new Error('설정이 비어 있습니다.');
+        }
+        let trimmed = rawInput.trim();
+        // `const firebaseConfig = { ... };` 또는 `export const firebaseConfig = { ... }` 형태 지원
+        trimmed = trimmed
+          .replace(/^\s*(export\s+)?(const|let|var)\s+[A-Za-z0-9_$]+\s*=\s*/i, '')
+          .replace(/;\s*$/, '')
+          .trim();
+
+        // 먼저 엄격한 JSON 시도
+        try {
+          return JSON.parse(trimmed);
+        } catch (_) {
+          // 작은따옴표나 따옴표 없는 키를 가진 JS 객체 리터럴 파싱 시도
+          const normalizedJs = trimmed
+            .replace(/([{,]\s*)([A-Za-z0-9_$-]+)\s*:/g, '$1"$2":')
+            .replace(/'([^'\\]*(\\.[^'\\]*)*)'/g, (_, inner) => `"${inner.replace(/"/g, '\\"')}"`)
+            .replace(/,\s*([}\]])/g, '$1');
+          return JSON.parse(normalizedJs);
+        }
+      }
+
+      deriveDatabaseUrl(cfg) {
+        if (cfg && cfg.databaseURL && String(cfg.databaseURL).trim()) {
+          return String(cfg.databaseURL).trim().replace(/\/+$/, '');
+        }
+        if (cfg && cfg.projectId && String(cfg.projectId).trim()) {
+          return `https://${String(cfg.projectId).trim()}-default-rtdb.firebaseio.com`;
+        }
+        return '';
+      }
+
+      async initFirebaseIfConfigured() {
+        // 기존 리스너/폴링 정리
+        if (this.fb.unsubscribeRef) {
+          try { this.fb.unsubscribeRef(); } catch (e) {}
+          this.fb.unsubscribeRef = null;
+        }
+        if (this.fb.restPollTimer) {
+          clearInterval(this.fb.restPollTimer);
+          this.fb.restPollTimer = null;
+        }
+
+        const rawConfig = localStorage.getItem(STORAGE_KEYS.FIREBASE_CONFIG);
+        if (!rawConfig) {
+          this.fb.enabled = false;
+          this.fb.mode = 'demo';
+          this.fb.config = null;
+          this.fb.lastError = '';
+          this.fb.statusText = '같은 기기/브라우저 데모 모드';
+          this.fb.statusColor = 'bg-sky-500';
+          this.updateSyncBadge();
+          return;
+        }
+
+        try {
+          const parsed = this.parseFlexibleFirebaseConfig(rawConfig);
+          const dbUrl = this.deriveDatabaseUrl(parsed);
+          if (!parsed || !parsed.apiKey || !dbUrl) {
+            throw new Error('apiKey와 databaseURL(또는 projectId)이 필요합니다.');
+          }
+          parsed.databaseURL = dbUrl;
+          this.fb.config = parsed;
+          this.fb.lastError = '';
+
+          this.fb.statusText = '실시간 클라우드 연결 중...';
+          this.fb.statusColor = 'bg-amber-400';
+          this.updateSyncBadge();
+
+          try {
+            const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+            const { getDatabase, ref, get, set, onValue } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js');
+            const { getAuth, signInAnonymously } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+
+            const appName = 'classroomGallerySyncApp';
+            const existing = getApps().find(a => a.name === appName);
+            const appInstance = existing || initializeApp(parsed, appName);
+            const dbInstance = getDatabase(appInstance, dbUrl);
+            const authInstance = getAuth(appInstance);
+
+            try {
+              await signInAnonymously(authInstance);
+            } catch (authErr) {
+              console.warn('익명 인증 건너뜀(규칙 허용 시 정상 동작):', authErr);
+            }
+
+            this.fb.app = appInstance;
+            this.fb.db = dbInstance;
+            this.fb.auth = authInstance;
+            this.fb._rtdbMod = { ref, get, set, onValue };
+            this.fb.enabled = true;
+            this.fb.mode = 'rtdb_sdk';
+            this.fb.statusText = '실시간 클라우드 동기화(Firebase)';
+            this.fb.statusColor = 'bg-emerald-500';
+            this.updateSyncBadge();
+          } catch (sdkErr) {
+            // SDK 모듈 로드가 차단된 환경에서도 REST API로 기기 간 동기화 가능하도록 폴백
+            console.warn('RTDB SDK 로드 폴백 -> REST 동기화 모드:', sdkErr);
+            this.fb.enabled = true;
+            this.fb.mode = 'rtdb_rest';
+            this.fb.statusText = '실시간 클라우드 동기화(REST)';
+            this.fb.statusColor = 'bg-emerald-500';
+            this.updateSyncBadge();
+          }
+        } catch (err) {
+          console.error('Firebase 초기화 실패:', err);
+          this.fb.enabled = false;
+          this.fb.mode = 'demo';
+          this.fb.lastError = err.message;
+          this.fb.statusText = '설정 확인 필요 · 데모 모드';
+          this.fb.statusColor = 'bg-rose-500';
+          this.updateSyncBadge();
+          this.showToast(`Firebase 설정 확인 필요: ${err.message}`, 'warn');
+        }
+      }
+
+      updateSyncBadge() {
+        const dot = document.getElementById('syncDot');
+        const label = document.getElementById('syncLabel');
+        if (dot) {
+          dot.className = `w-2.5 h-2.5 rounded-full ${this.fb.statusColor}`;
+        }
+        if (label) {
+          label.textContent = this.fb.statusText;
+        }
+      }
+
+      renderSyncDiagnostics(customNote = '') {
+        const diagBox = document.getElementById('syncDiagnosticsBox');
+        if (!diagBox) return;
+
+        const savedRaw = localStorage.getItem(STORAGE_KEYS.FIREBASE_CONFIG) || '';
+        let parsed = null;
+        let parseErr = '';
+        if (savedRaw.trim()) {
+          try {
+            parsed = this.parseFlexibleFirebaseConfig(savedRaw);
+          } catch (e) {
+            parseErr = e.message;
+          }
+        }
+
+        const dbUrl = parsed ? this.deriveDatabaseUrl(parsed) : '';
+        const lastSyncStr = this.fb.lastSyncAt
+          ? new Date(this.fb.lastSyncAt).toLocaleTimeString('ko-KR')
+          : '아직 동기화 기록 없음';
+
+        diagBox.innerHTML = `
+          <div class="font-extrabold text-ink mb-1">🔍 동기화 진단 정보</div>
+          <div>• 현재 모드: <strong>${this.escapeHtml(this.fb.statusText)}</strong> (${this.escapeHtml(this.fb.mode)})</div>
+          <div>• 활성 학급코드: <strong>${this.escapeHtml(this.classCode || '미선택')}</strong></div>
+          <div>• Realtime Database URL: <strong>${dbUrl ? this.escapeHtml(dbUrl) : '미설정'}</strong></div>
+          <div>• 마지막 동기화 시각: <strong>${this.escapeHtml(lastSyncStr)}</strong></div>
+          ${parseErr ? `<div class="text-rose-700 font-bold">• 설정 구문 오류: ${this.escapeHtml(parseErr)}</div>` : ''}
+          ${this.fb.lastError ? `<div class="text-rose-700 font-bold">• 최근 오류: ${this.escapeHtml(this.fb.lastError)}</div>` : ''}
+          ${customNote ? `<div class="mt-1.5 p-2 rounded-lg bg-white border border-[#E5D4BC] text-ink font-semibold">${customNote}</div>` : ''}
+        `;
+      }
+
+      openSyncModal() {
+        const modal = document.getElementById('syncModal');
+        const input = document.getElementById('firebaseConfigInput');
+        const box = document.getElementById('syncModalStatusBox');
+        input.value = localStorage.getItem(STORAGE_KEYS.FIREBASE_CONFIG) || '';
+
+        if (this.fb.enabled) {
+          box.className = 'p-4 rounded-2xl mb-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+          box.innerHTML = `<strong>✅ 실시간 클라우드 동기화 활성 중</strong><br/>스마트폰, 태블릿, 교사 PC 등 다른 기기에서도 같은 학급코드로 접속하면 작가·작품·방명록이 실시간으로 동기화됩니다.`;
+        } else {
+          box.className = 'p-4 rounded-2xl mb-4 text-sm bg-sky-50 border border-sky-200 text-sky-900';
+          box.innerHTML = `<strong>ℹ️ 같은 기기/브라우저 데모 모드</strong><br/>현재는 이 브라우저 저장소 및 탭 간 실시간 연동으로 동작합니다. 여러 대의 스마트폰·태블릿·PC와 실시간 연동을 원하시면 아래에 Firebase Config를 입력해 저장하세요.`;
+        }
+        this.renderSyncDiagnostics();
+        modal.classList.remove('hidden');
+      }
+
+      closeSyncModal() {
+        document.getElementById('syncModal').classList.add('hidden');
+      }
+
+      fillSampleFirebaseTemplate() {
+        const template = {
+          apiKey: '',
+          authDomain: '',
+          databaseURL: '',
+          projectId: '',
+          storageBucket: '',
+          messagingSenderId: '',
+          appId: ''
+        };
+        document.getElementById('firebaseConfigInput').value = JSON.stringify(template, null, 2);
+        this.renderSyncDiagnostics('빈 JSON 양식을 채웠습니다. Firebase 콘솔의 내 앱 설정 값으로 교체한 뒤 저장하세요.');
+      }
+
+      copyCurrentFirebaseConfig() {
+        const raw = (document.getElementById('firebaseConfigInput').value || localStorage.getItem(STORAGE_KEYS.FIREBASE_CONFIG) || '').trim();
+        if (!raw) {
+          this.showToast('복사할 Firebase 설정이 없습니다.', 'warn');
+          return;
+        }
+        this.fallbackCopy(raw);
+      }
+
+      async runFirebaseConnectionTest() {
+        const raw = (document.getElementById('firebaseConfigInput').value || '').trim();
+        if (!raw) {
+          this.renderSyncDiagnostics('<span class="text-amber-800">⚠️ 테스트할 Firebase Config를 먼저 입력해주세요.</span>');
+          return;
+        }
+        try {
+          const parsed = this.parseFlexibleFirebaseConfig(raw);
+          const dbUrl = this.deriveDatabaseUrl(parsed);
+          if (!parsed.apiKey || !dbUrl) {
+            throw new Error('apiKey와 databaseURL(또는 projectId)이 필요합니다.');
+          }
+          const testEndpoint = `${dbUrl}/classroom_gallery_ping.json`;
+          const payload = { ok: true, checkedAt: Date.now() };
+          const putRes = await fetch(testEndpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!putRes.ok) {
+            throw new Error(`데이터베이스 응답 오류 (${putRes.status}) — Firebase Realtime Database 생성 및 규칙(.read/.write)을 확인하세요.`);
+          }
+          const getRes = await fetch(testEndpoint);
+          if (!getRes.ok) {
+            throw new Error(`읽기 확인 실패 (${getRes.status})`);
+          }
+          this.fb.lastError = '';
+          this.fb.lastSyncAt = Date.now();
+          this.renderSyncDiagnostics('<span class="text-emerald-800 font-bold">✅ 연결 테스트 성공! Firebase Realtime Database 읽기/쓰기가 정상 작동합니다.</span>');
+          this.showToast('Firebase 연결 테스트 성공!', 'success');
+        } catch (err) {
+          this.fb.lastError = err.message;
+          this.renderSyncDiagnostics(`<span class="text-rose-700 font-bold">❌ 연결 테스트 실패: ${this.escapeHtml(err.message)}</span>`);
+          this.showToast('연결 테스트 실패: 진단 내용을 확인해주세요.', 'warn');
+        }
+      }
+
+      async saveFirebaseConfigFromModal() {
+        const raw = document.getElementById('firebaseConfigInput').value.trim();
+        if (!raw) {
+          this.showToast('Firebase Config를 입력해주세요.', 'warn');
+          return;
+        }
+        try {
+          const obj = this.parseFlexibleFirebaseConfig(raw);
+          const dbUrl = this.deriveDatabaseUrl(obj);
+          if (!obj.apiKey || !dbUrl) {
+            throw new Error('apiKey와 databaseURL(또는 projectId)이 필요합니다.');
+          }
+          obj.databaseURL = dbUrl;
+          localStorage.setItem(STORAGE_KEYS.FIREBASE_CONFIG, JSON.stringify(obj, null, 2));
+          await this.initFirebaseIfConfigured();
+          if (this.classCode) {
+            await this.subscribeToClassCode(this.classCode);
+            await this.persistClassData();
+          }
+          this.renderSyncDiagnostics('<span class="text-emerald-800 font-bold">✅ 설정이 저장되고 실시간 동기화가 활성화되었습니다!</span>');
+          this.closeSyncModal();
+          this.showToast('Firebase 실시간 동기화 설정이 저장되었습니다!', 'success');
+        } catch (e) {
+          this.renderSyncDiagnostics(`<span class="text-rose-700 font-bold">❌ 저장 실패: ${this.escapeHtml(e.message)}</span>`);
+          this.showToast(`설정을 확인해주세요: ${e.message}`, 'error');
+        }
+      }
+
+      async clearFirebaseConfig() {
+        localStorage.removeItem(STORAGE_KEYS.FIREBASE_CONFIG);
+        document.getElementById('firebaseConfigInput').value = '';
+        await this.initFirebaseIfConfigured();
+        if (this.classCode) {
+          await this.subscribeToClassCode(this.classCode);
+        }
+        this.closeSyncModal();
+        this.showToast('같은 기기/브라우저 데모 모드로 전환되었습니다.', 'info');
+      }
+
+      // -----------------------------------------------------------------------
+      // 학급코드 구독 & 데이터 저장 (로컬 + BroadcastChannel + Firebase RTDB)
+      // -----------------------------------------------------------------------
+      normalizeClassData(raw, code) {
+        const base = this.createEmptyClassData(code);
+        if (!raw || typeof raw !== 'object') return base;
+        return {
+          classCode: code,
+          createdAt: raw.createdAt || Date.now(),
+          updatedAt: raw.updatedAt || Date.now(),
+          artists: Array.isArray(raw.artists) ? raw.artists : [],
+          artworks: Array.isArray(raw.artworks) ? raw.artworks : [],
+          guestbook: Array.isArray(raw.guestbook) ? raw.guestbook : []
+        };
+      }
+
+      getLocalAllClasses() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.LOCAL_DB) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      getLocalClassData(code) {
+        const all = this.getLocalAllClasses();
+        return this.normalizeClassData(all[code], code);
+      }
+
+      saveLocalClassData(code, data) {
+        try {
+          const all = this.getLocalAllClasses();
+          all[code] = this.normalizeClassData(data, code);
+          localStorage.setItem(STORAGE_KEYS.LOCAL_DB, JSON.stringify(all));
+        } catch (e) {
+          console.warn('로컬 저장소 용량 주의:', e);
+          this.showToast('브라우저 저장 공간이 부족할 수 있습니다. 작품 사진을 조금 작게 올려보세요.', 'warn');
+        }
+      }
+
+      getRestClassUrl(code) {
+        const dbUrl = this.deriveDatabaseUrl(this.fb.config);
+        const safeCode = encodeURIComponent(String(code || '').trim().toUpperCase());
+        return `${dbUrl}/classroom_galleries/${safeCode}.json`;
+      }
+
+      async subscribeToClassCode(code) {
+        const cleanCode = (code || '').trim().toUpperCase();
+        if (!cleanCode) return;
+        this.classCode = cleanCode;
+        this.saveSessionState();
+
+        // 기존 구독/폴링 해제
+        if (this.fb.unsubscribeRef) {
+          try { this.fb.unsubscribeRef(); } catch (e) {}
+          this.fb.unsubscribeRef = null;
+        }
+        if (this.fb.restPollTimer) {
+          clearInterval(this.fb.restPollTimer);
+          this.fb.restPollTimer = null;
+        }
+
+        // 우선 로컬 캐시 데이터 로드
+        this.classData = this.getLocalClassData(cleanCode);
+
+        // Firebase Realtime Database SDK 실시간 리스너 연결
+        if (this.fb.enabled && this.fb.mode === 'rtdb_sdk' && this.fb.db && this.fb._rtdbMod) {
+          const { ref, get, set, onValue } = this.fb._rtdbMod;
+          const dbRef = ref(this.fb.db, `classroom_galleries/${cleanCode}`);
+
+          try {
+            const snap = await get(dbRef);
+            if (!snap.exists()) {
+              await set(dbRef, this.classData);
+            } else {
+              this.classData = this.normalizeClassData(snap.val(), cleanCode);
+              this.saveLocalClassData(cleanCode, this.classData);
+            }
+            this.fb.lastSyncAt = Date.now();
+            this.fb.lastError = '';
+
+            const unsub = onValue(dbRef, (snapshot) => {
+              if (snapshot.exists()) {
+                const incoming = this.normalizeClassData(snapshot.val(), cleanCode);
+                // 로컬에 더 최신 변경이 있고 아직 클라우드에 반영되지 않은 경우 보존
+                if ((this.classData.updatedAt || 0) > (incoming.updatedAt || 0) + 500) {
+                  return;
+                }
+                this.classData = incoming;
+                this.saveLocalClassData(cleanCode, this.classData);
+                this.fb.lastSyncAt = Date.now();
+                this.updateHeaderUI();
+                this.renderCurrentView(true);
+              }
+            }, (err) => {
+              console.error('실시간 RTDB 스냅샷 오류:', err);
+              this.fb.lastError = err.message;
+            });
+
+            this.fb.unsubscribeRef = () => {
+              try { unsub(); } catch (_) {}
+            };
+          } catch (e) {
+            console.error('RTDB 구독 실패, REST 폴링으로 전환 시도:', e);
+            this.fb.lastError = e.message;
+            this.startRestPolling(cleanCode);
+          }
+        } else if (this.fb.enabled && this.fb.mode === 'rtdb_rest') {
+          this.startRestPolling(cleanCode);
+        }
+
+        this.updateHeaderUI();
+      }
+
+      startRestPolling(cleanCode) {
+        const endpoint = this.getRestClassUrl(cleanCode);
+        const pollOnce = async () => {
+          try {
+            const res = await fetch(`${endpoint}?_t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) return;
+            const val = await res.json();
+            if (!val) {
+              await fetch(endpoint, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(this.classData)
+              });
+              this.fb.lastSyncAt = Date.now();
+              return;
+            }
+            const incoming = this.normalizeClassData(val, cleanCode);
+            if ((incoming.updatedAt || 0) !== (this.classData.updatedAt || 0)) {
+              if ((this.classData.updatedAt || 0) > (incoming.updatedAt || 0)) {
+                return;
+              }
+              this.classData = incoming;
+              this.saveLocalClassData(cleanCode, this.classData);
+              this.fb.lastSyncAt = Date.now();
+              this.updateHeaderUI();
+              this.renderCurrentView(true);
+            } else {
+              this.fb.lastSyncAt = Date.now();
+            }
+          } catch (err) {
+            this.fb.lastError = err.message;
+          }
+        };
+
+        pollOnce();
+        this.fb.restPollTimer = setInterval(pollOnce, 2500);
+      }
+
+      async persistClassData() {
+        if (!this.classCode) return;
+        this.classData.classCode = this.classCode;
+        this.classData.updatedAt = Date.now();
+
+        // 1) 로컬 저장소 자동 저장
+        this.saveLocalClassData(this.classCode, this.classData);
+
+        // 2) 다른 탭으로 실시간 브로드캐스트
+        if (this.broadcastChannel) {
+          try {
+            this.broadcastChannel.postMessage({
+              type: 'CLASS_UPDATE',
+              classCode: this.classCode,
+              data: this.classData
+            });
+          } catch (e) {}
+        }
+
+        // 3) Firebase Realtime Database 클라우드 자동 저장
+        if (this.fb.enabled) {
+          try {
+            if (this.fb.mode === 'rtdb_sdk' && this.fb.db && this.fb._rtdbMod) {
+              const { ref, set } = this.fb._rtdbMod;
+              const dbRef = ref(this.fb.db, `classroom_galleries/${this.classCode}`);
+              await set(dbRef, this.classData);
+            } else {
+              const res = await fetch(this.getRestClassUrl(this.classCode), {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(this.classData)
+              });
+              if (!res.ok) {
+                throw new Error(`클라우드 저장 응답 오류 (${res.status})`);
+              }
+            }
+            this.fb.lastSyncAt = Date.now();
+            this.fb.lastError = '';
+          } catch (e) {
+            console.error('클라우드 저장 오류:', e);
+            this.fb.lastError = e.message;
+            this.showToast('클라우드 저장 중 문제가 발생했습니다. 로컬에는 저장되었습니다.', 'warn');
+          }
+        }
+
+        this.updateHeaderUI();
+        this.renderCurrentView(true);
+      }
+
+      // -----------------------------------------------------------------------
+      // 네비게이션 & 헤더 상태 업데이트
+      // -----------------------------------------------------------------------
+      navigate(targetView, extraId = null) {
+        if (targetView === 'visit-gallery' && extraId) {
+          this.visitingArtistId = extraId;
+        }
+        this.view = targetView;
+        this.updateHeaderUI();
+        this.renderCurrentView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      updateHeaderUI() {
+        const badge = document.getElementById('headerClassBadge');
+        const artistPill = document.getElementById('activeArtistPill');
+        const miniAvatar = document.getElementById('activeArtistAvatarMini');
+        const miniName = document.getElementById('activeArtistNameMini');
+
+        if (this.classCode) {
+          badge.textContent = `학급코드: ${this.classCode}`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        const myArtist = this.getMyArtist();
+        if (this.classCode && myArtist) {
+          artistPill.classList.remove('hidden');
+          artistPill.classList.add('inline-flex');
+          miniAvatar.innerHTML = renderCharacterSVG(myArtist.character, 'w-full h-full');
+          miniName.textContent = myArtist.name;
+        } else {
+          artistPill.classList.add('hidden');
+          artistPill.classList.remove('inline-flex');
+        }
+      }
+
+      getMyArtist() {
+        if (!this.myArtistId) return null;
+        return this.classData.artists.find(a => a.id === this.myArtistId) || null;
+      }
+
+      // -----------------------------------------------------------------------
+      // 교사 학급코드 생성 & QR코드 생성
+      // -----------------------------------------------------------------------
+      generateRandomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'ART-';
+        for (let i = 0; i < 4; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      getStudentJoinUrl(code) {
+        const base = window.location.href.split('#')[0].split('?')[0];
+        return `${base}?class=${encodeURIComponent(code)}`;
+      }
+
+      renderQRCodeBox(containerId, code) {
+        const el = document.getElementById(containerId);
+        if (!el || !code) return;
+        el.innerHTML = '';
+        const joinUrl = this.getStudentJoinUrl(code);
+        try {
+          new QRCode(el, {
+            text: joinUrl,
+            width: 176,
+            height: 176,
+            colorDark: '#3D312A',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (e) {
+          el.innerHTML = `<div class="p-4 text-xs text-ink/70">QR 생성 실패: ${joinUrl}</div>`;
+        }
+      }
+
+      copyJoinLink(code) {
+        const url = this.getStudentJoinUrl(code || this.classCode);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            this.showToast('학생 입장 링크가 복사되었습니다!', 'success');
+          }).catch(() => this.fallbackCopy(url));
+        } else {
+          this.fallbackCopy(url);
+        }
+      }
+
+      fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          this.showToast('학생 입장 링크가 복사되었습니다!', 'success');
+        } catch (e) {
+          this.showToast('복사에 실패했습니다. 주소를 직접 복사해주세요.', 'warn');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // -----------------------------------------------------------------------
+      // 뷰 렌더링 라우터
+      // -----------------------------------------------------------------------
+      renderCurrentView(isRealtimeUpdate = false) {
+        const root = document.getElementById('appRoot');
+        if (!root) return;
+
+        // 실시간 업데이트 시 입력 중이던 모달이나 폼을 망가뜨리지 않도록 주의
+        if (isRealtimeUpdate && (this.view === 'home')) {
+          return;
+        }
+
+        switch (this.view) {
+          case 'teacher':
+            root.innerHTML = this.renderTeacherView();
+            if (this.classCode) {
+              this.renderQRCodeBox('teacherQrBox', this.classCode);
+            }
+            break;
+          case 'lobby':
+            root.innerHTML = this.renderLobbyView();
+            break;
+          case 'my-gallery':
+            root.innerHTML = this.renderGalleryView({ isMine: true });
+            break;
+          case 'visit-gallery':
+            root.innerHTML = this.renderGalleryView({ isMine: false, artistId: this.visitingArtistId });
+            break;
+          case 'home':
+          default:
+            root.innerHTML = this.renderHomeView();
+            break;
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 뷰 1: 입구 (교사 학급코드 생성/입장 & 학생 입장)
+      // -----------------------------------------------------------------------
+      renderHomeView() {
+        const presetCode = this.classCode || '';
+        return `
+          <div class="space-y-8">
+            <!-- 히어로 배너 -->
+            <section class="acnh-card p-6 sm:p-10 text-center relative overflow-hidden">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-leaf-light text-leaf-dark text-xs sm:text-sm font-bold mb-4">
+                <span>🌱</span>
+                <span>한 건물 속 우리 반 친구들의 작은 미술관</span>
+              </div>
+              <h1 class="font-hand text-4xl sm:text-6xl font-bold text-ink mb-3">
+                나만의 전시장을 꾸미고 친구들과 감상해요!
+              </h1>
+              <p class="max-w-2xl mx-auto text-sm sm:text-base text-ink/75 leading-relaxed mb-6">
+                동물의 숲 느낌의 나만의 캐릭터를 만들고, 내가 그린 작품을 카메라로 찍어 액자와 함께 벽면에 걸어보세요.<br class="hidden sm:inline"/>
+                같은 학급코드 친구들의 전시장을 구경하고 따뜻한 방명록도 남길 수 있습니다.
+              </p>
+
+              <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold text-ink/70">
+                <span class="px-3 py-1.5 rounded-xl bg-cream border border-[#E5D4BC]">📷 카메라/사진 업로드</span>
+                <span class="px-3 py-1.5 rounded-xl bg-cream border border-[#E5D4BC]">🖼️ 5종 액자 & 벽면 배치</span>
+                <span class="px-3 py-1.5 rounded-xl bg-cream border border-[#E5D4BC]">💌 다른 친구 전시장 방명록</span>
+                <span class="px-3 py-1.5 rounded-xl bg-cream border border-[#E5D4BC]">⚡ 실시간 기기 연동</span>
+              </div>
+            </section>
+
+            <!-- 교사 입장 & 학생 입장 카드 -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- 교사 카드 -->
+              <div class="acnh-card p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-2xl">
+                      👩‍🏫
+                    </div>
+                    <div>
+                      <h2 class="text-xl font-extrabold text-ink">교사 모드 — 학급코드 & QR 생성</h2>
+                      <p class="text-xs text-ink/60">학급코드를 만들고 학생 QR코드를 띄운 뒤 실시간 현황을 보세요.</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 space-y-3">
+                    <label class="block text-xs font-bold text-ink">학급코드 만들기 또는 입력</label>
+                    <div class="flex gap-2">
+                      <input id="teacherCodeInput" type="text" value="${presetCode}" maxlength="16" placeholder="예: ART-5G2K 또는 3학년2반" class="flex-1 rounded-xl border-2 border-[#DECBA8] bg-white px-3.5 py-2.5 text-sm font-bold uppercase focus:outline-none focus:border-wood" />
+                      <button onclick="document.getElementById('teacherCodeInput').value = app.generateRandomCode()" class="px-3.5 py-2.5 rounded-xl bg-parchment hover:bg-[#E4D1B4] text-xs font-bold text-ink border border-[#D5C0A0] acnh-btn">
+                        🎲 자동생성
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-[#EFE2CE] flex flex-wrap gap-2.5">
+                  <button onclick="app.enterTeacherMode()" class="w-full py-3 px-5 rounded-xl bg-wood hover:bg-wood-dark text-white font-extrabold text-sm shadow-acnh-sm acnh-btn">
+                    📲 학급코드 확정 & QR / 교사 모니터링 열기
+                  </button>
+                </div>
+              </div>
+
+              <!-- 학생 입장 카드 -->
+              <div class="acnh-card p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-leaf-light border-2 border-leaf/40 flex items-center justify-center text-2xl">
+                      🎒
+                    </div>
+                    <div>
+                      <h2 class="text-xl font-extrabold text-ink">학생 입장 — 우리 반 미술관 구경하기</h2>
+                      <p class="text-xs text-ink/60">선생님이 알려주신 학급코드를 입력하거나 QR코드를 스캔해 입장하세요.</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 space-y-3">
+                    <label class="block text-xs font-bold text-ink">학급코드 입력</label>
+                    <input id="studentCodeInput" type="text" value="${presetCode}" maxlength="16" placeholder="선생님의 학급코드를 입력하세요" class="w-full rounded-xl border-2 border-[#DECBA8] bg-white px-3.5 py-2.5 text-sm font-bold uppercase focus:outline-none focus:border-leaf" />
+                    <p class="text-[11px] text-ink/60">
+                      * QR코드로 접속하신 경우 학급코드가 자동으로 채워집니다. 입장 후 <strong>'➕ 새 작가 등록'</strong>으로 내 전시관을 만들 수 있어요!
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-[#EFE2CE] flex flex-wrap gap-2.5">
+                  <button onclick="app.enterStudentMode()" class="w-full py-3 px-5 rounded-xl bg-leaf hover:bg-leaf-dark text-white font-extrabold text-sm shadow-acnh-sm acnh-btn">
+                    🎨 학급 미술관 로비 입장하기
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      async enterTeacherMode() {
+        const input = document.getElementById('teacherCodeInput');
+        let code = (input ? input.value : this.classCode || '').trim().toUpperCase();
+        if (!code) {
+          code = this.generateRandomCode();
+        }
+        this.role = 'teacher';
+        await this.subscribeToClassCode(code);
+        await this.persistClassData();
+        this.navigate('teacher');
+        this.showToast(`학급코드 '${code}'가 생성되었습니다! QR코드를 보여주세요.`, 'success');
+      }
+
+      async enterStudentMode() {
+        const input = document.getElementById('studentCodeInput');
+        const code = (input ? input.value : this.classCode || '').trim().toUpperCase();
+        if (!code) {
+          this.showToast('학급코드를 입력해주세요!', 'warn');
+          return;
+        }
+        this.role = 'student';
+        await this.subscribeToClassCode(code);
+        this.navigate('lobby');
+        this.showToast(`'${code}' 학급 미술관에 입장했습니다.`, 'success');
+      }
+
+      // -----------------------------------------------------------------------
+      // 뷰 2: 교사 전용 화면 (QR코드 + 실시간 진행 상황 모니터링 + 관리)
+      // -----------------------------------------------------------------------
+      renderTeacherView() {
+        const code = this.classCode || 'ART-0000';
+        const joinUrl = this.getStudentJoinUrl(code);
+        const artistCount = this.classData.artists.length;
+        const artworkCount = this.classData.artworks.length;
+        const guestbookCount = this.classData.guestbook.length;
+
+        // 최근 활동 피드 통합 (작가 등록, 작품 전시, 방명록)
+        const feedItems = [];
+        this.classData.artists.forEach(a => {
+          feedItems.push({
+            ts: a.createdAt || 0,
+            icon: '🌱',
+            text: `<strong>${this.escapeHtml(a.name)}</strong> 작가가 <em>'${this.escapeHtml(a.exhibitionTitle)}'</em> 전시관을 열었습니다.`
+          });
+        });
+        this.classData.artworks.forEach(w => {
+          feedItems.push({
+            ts: w.createdAt || 0,
+            icon: '🖼️',
+            text: `<strong>${this.escapeHtml(w.artistName)}</strong> 작가가 <em>'${this.escapeHtml(w.title)}'</em> 작품을 걸었습니다.`
+          });
+        });
+        this.classData.guestbook.forEach(g => {
+          const target = this.classData.artists.find(a => a.id === g.targetArtistId);
+          const targetLabel = target ? `${this.escapeHtml(target.name)}님 전시장` : '친구 전시장';
+          feedItems.push({
+            ts: g.createdAt || 0,
+            icon: '💌',
+            text: `<strong>${this.escapeHtml(g.authorName)}</strong>님이 ${targetLabel}에 방명록을 남겼습니다: "${this.escapeHtml(g.message)}"`
+          });
+        });
+        feedItems.sort((a, b) => b.ts - a.ts);
+
+        return `
+          <div class="space-y-6">
+            <!-- 상단 헤더 -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">👩‍🏫 교사 실시간 대시보드</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">학급 미술관 진행 상황 모니터링</h1>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="app.role='student'; app.saveSessionState(); app.navigate('lobby');" class="px-4 py-2 rounded-xl bg-leaf text-white text-xs sm:text-sm font-bold hover:bg-leaf-dark shadow-acnh-sm acnh-btn">
+                  🏛️ 학생 미술관 로비 보기
+                </button>
+                <button onclick="app.resetClassDataConfirm()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold hover:bg-rose-100 acnh-btn">
+                  🗑️ 학급 데이터 초기화
+                </button>
+              </div>
+            </div>
+
+            <!-- QR코드 & 학급코드 안내 카드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 acnh-card p-6 flex flex-col items-center text-center">
+                <p class="text-xs font-bold text-wood-dark mb-1">학생 QR코드 입장</p>
+                <p class="text-2xl sm:text-3xl font-extrabold tracking-wider text-ink bg-cream px-4 py-1.5 rounded-2xl border-2 border-[#DECBA8] mb-4">
+                  ${this.escapeHtml(code)}
+                </p>
+
+                <div id="teacherQrBox" class="p-3 bg-white rounded-2xl border-2 border-[#E5D5BE] shadow-xs flex items-center justify-center"></div>
+
+                <p class="text-[11px] text-ink/65 mt-3 break-all max-w-xs">
+                  입장 링크: ${this.escapeHtml(joinUrl)}
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-2 mt-4 w-full">
+                  <button onclick="app.copyJoinLink('${this.escapeHtml(code)}')" class="flex-1 py-2 px-3 rounded-xl bg-parchment hover:bg-[#E4D1B4] text-xs font-bold text-ink border border-[#D5C0A0] acnh-btn">
+                    🔗 입장 링크 복사
+                  </button>
+                  <button onclick="app.openNewClassCodeModal()" class="flex-1 py-2 px-3 rounded-xl bg-wood hover:bg-wood-dark text-white text-xs font-bold acnh-btn">
+                    🔄 새 학급코드 발급
+                  </button>
+                </div>
+              </div>
+
+              <!-- 실시간 지표 & 활동 피드 -->
+              <div class="lg:col-span-7 space-y-5">
+                <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                  <div class="acnh-card p-4 text-center">
+                    <div class="text-2xl mb-1">🧑‍🎨</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-ink">${artistCount}</div>
+                    <div class="text-xs font-semibold text-ink/65 mt-0.5">참여 작가(학생)</div>
+                  </div>
+                  <div class="acnh-card p-4 text-center">
+                    <div class="text-2xl mb-1">🖼️</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-leaf-dark">${artworkCount}</div>
+                    <div class="text-xs font-semibold text-ink/65 mt-0.5">전시된 작품</div>
+                  </div>
+                  <div class="acnh-card p-4 text-center">
+                    <div class="text-2xl mb-1">💌</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-terracotta">${guestbookCount}</div>
+                    <div class="text-xs font-semibold text-ink/65 mt-0.5">방명록 수</div>
+                  </div>
+                </div>
+
+                <!-- 실시간 활동 피드 -->
+                <div class="acnh-card p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-extrabold text-ink flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                      실시간 학생 활동 피드
+                    </h2>
+                    <span class="text-xs text-ink/55">자동 갱신됨</span>
+                  </div>
+
+                  ${feedItems.length === 0 ? `
+                    <div class="py-10 text-center text-sm text-ink/55 bg-cream rounded-2xl border border-dashed border-[#DECBA8]">
+                      아직 등록된 작가나 작품이 없습니다.<br/>
+                      학생들이 QR코드로 입장해 <strong>'➕ 새 작가 등록'</strong>을 하면 이곳에 실시간으로 나타납니다!
+                    </div>
+                  ` : `
+                    <div class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
+                      ${feedItems.map(item => `
+                        <div class="p-3 rounded-xl bg-cream border border-[#EADBC7] flex items-start gap-2.5 text-xs sm:text-sm">
+                          <span class="text-lg leading-none mt-0.5">${item.icon}</span>
+                          <div class="flex-1">
+                            <p class="text-ink/85">${item.text}</p>
+                            <span class="text-[11px] text-ink/45">${this.formatTime(item.ts)}</span>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `}
+                </div>
+              </div>
+            </div>
+
+            <!-- 참여 중인 작가(학생) 전시장 현황 표 -->
+            <div class="acnh-card p-5 sm:p-6">
+              <h2 class="text-lg font-extrabold text-ink mb-4">학생별 전시장 현황 (${artistCount}명)</h2>
+              ${artistCount === 0 ? `
+                <p class="text-sm text-ink/60 py-6 text-center bg-cream rounded-2xl">등록된 작가가 아직 없습니다.</p>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${this.classData.artists.map(art => {
+                    const artCount = this.classData.artworks.filter(w => w.artistId === art.id).length;
+                    const gbCount = this.classData.guestbook.filter(g => g.targetArtistId === art.id).length;
+                    return `
+                      <div class="p-4 rounded-2xl bg-cream border border-[#E3D1B6] flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-white shadow-xs shrink-0">
+                          ${renderCharacterSVG(art.character)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="font-extrabold text-sm text-ink truncate">${this.escapeHtml(art.name)}</div>
+                          <div class="text-xs text-ink/65 truncate">${this.escapeHtml(art.exhibitionTitle)}</div>
+                          <div class="flex items-center gap-2 mt-1.5 text-[11px] font-bold">
+                            <span class="px-2 py-0.5 rounded-full bg-leaf-light text-leaf-dark">작품 ${artCount}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">방명록 ${gbCount}</span>
+                          </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                          <button type="button" onclick="app.navigate('visit-gallery', '${art.id}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-parchment text-xs font-bold text-ink border border-[#DECBA8] acnh-btn">
+                            보기
+                          </button>
+                          <button type="button" onclick="app.openDeleteArtistModal('${art.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 border border-rose-200 acnh-btn" title="${this.escapeHtml(art.name)} 학생의 전시회 삭제">
+                            🗑️ 삭제
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      openDeleteArtistModal(artistId) {
+        const artist = this.classData.artists.find(a => a.id === artistId);
+        if (!artist) return;
+
+        this.pendingDeleteArtistId = artist.id;
+        const artCount = this.classData.artworks.filter(w => w.artistId === artist.id).length;
+        const gbCount = this.classData.guestbook.filter(g => g.targetArtistId === artist.id).length;
+
+        const summaryBox = document.getElementById('deleteArtistSummaryBox');
+        if (summaryBox) {
+          summaryBox.innerHTML = `
+            <p class="font-bold mb-1">정말로 아래 학생의 전시회를 삭제하시겠습니까?</p>
+            <ul class="list-disc list-inside space-y-0.5 mt-2">
+              <li><strong>작가 이름:</strong> ${this.escapeHtml(artist.name)}</li>
+              <li><strong>전시관 이름:</strong> ${this.escapeHtml(artist.exhibitionTitle)}</li>
+              <li><strong>함께 제거되는 항목:</strong> 작품 ${artCount}개, 해당 전시관 방명록 ${gbCount}개</li>
+            </ul>
+          `;
+        }
+
+        const confirmBtn = document.getElementById('confirmDeleteArtistBtn');
+        if (confirmBtn) {
+          confirmBtn.onclick = () => this.confirmDeleteArtist();
+        }
+
+        document.getElementById('deleteArtistModal').classList.remove('hidden');
+      }
+
+      closeDeleteArtistModal() {
+        this.pendingDeleteArtistId = null;
+        document.getElementById('deleteArtistModal').classList.add('hidden');
+      }
+
+      async confirmDeleteArtist() {
+        const targetId = this.pendingDeleteArtistId;
+        if (!targetId) return;
+
+        const artist = this.classData.artists.find(a => a.id === targetId);
+        const artistName = artist ? artist.name : '해당 학생';
+
+        // 1) 학생 작가 및 전시관 제거
+        this.classData.artists = this.classData.artists.filter(a => a.id !== targetId);
+        // 2) 해당 학생의 작품 제거
+        this.classData.artworks = this.classData.artworks.filter(w => w.artistId !== targetId);
+        // 3) 해당 학생 전시관에 달린 방명록 제거
+        this.classData.guestbook = this.classData.guestbook.filter(g => g.targetArtistId !== targetId);
+
+        // 4) 현재 세션/보기 상태 정리
+        if (this.myArtistId === targetId) {
+          this.myArtistId = null;
+          this.saveSessionState();
+        }
+        if (this.visitingArtistId === targetId) {
+          this.visitingArtistId = null;
+          if (this.view === 'visit-gallery') {
+            this.view = 'teacher';
+          }
+        }
+
+        this.closeDeleteArtistModal();
+        await this.persistClassData();
+        this.updateHeaderUI();
+        this.showToast(`'${artistName}' 학생의 전시회가 삭제되었습니다.`, 'info');
+      }
+
+      async openNewClassCodeModal() {
+        const nextCode = this.generateRandomCode();
+        this.classCode = nextCode;
+        this.classData = this.createEmptyClassData(nextCode);
+        this.myArtistId = null;
+        this.saveSessionState();
+        await this.subscribeToClassCode(nextCode);
+        await this.persistClassData();
+        this.showToast(`새 학급코드 '${nextCode}'가 발급되었습니다!`, 'success');
+      }
+
+      async resetClassDataConfirm() {
+        if (!this.classCode) return;
+        this.classData = this.createEmptyClassData(this.classCode);
+        this.myArtistId = null;
+        this.saveSessionState();
+        await this.persistClassData();
+        this.showToast(`'${this.classCode}' 학급의 작가/작품/방명록 데이터가 초기화되었습니다.`, 'info');
+      }
+
+      // -----------------------------------------------------------------------
+      // 뷰 3: 미술관 로비 (건물 층별/작가별 전시장 탐색 & ➕ 새 작가 등록)
+      // -----------------------------------------------------------------------
+      renderLobbyView() {
+        const myArtist = this.getMyArtist();
+        const artists = this.classData.artists.filter(a => {
+          if (this.lobbyFilter === 'has_art') {
+            return this.classData.artworks.some(w => w.artistId === a.id);
+          }
+          return true;
+        });
+
+        // 건물 층 개념 (작가 4명당 1층씩 자연스럽게 구성)
+        const floorSize = 4;
+        const totalFloors = Math.max(1, Math.ceil(this.classData.artists.length / floorSize));
+
+        return `
+          <div class="space-y-6">
+            <!-- 미술관 로비 상단 배너 -->
+            <div class="acnh-card p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-leaf-light text-leaf-dark">🏛️ 우리 반 미술관 로비</span>
+                  <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-parchment text-wood-dark">학급코드: ${this.escapeHtml(this.classCode)}</span>
+                  <span class="text-xs text-ink/60">총 ${this.classData.artists.length}개 전시장 · ${this.classData.artworks.length}개 작품</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-ink">미술관 건물 둘러보기</h1>
+                <p class="text-xs sm:text-sm text-ink/70 mt-1">
+                  건물 안 친구들의 전시관을 방문해 작품을 감상하고 방명록을 남겨보세요. 아직 내 전시관이 없다면 <strong>'➕ 새 작가 등록'</strong>을 눌러 시작하세요!
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button onclick="app.openNewArtistModal()" class="px-4 py-2.5 rounded-xl bg-terracotta hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-acnh-sm acnh-btn">
+                  ➕ 새 작가 등록
+                </button>
+                ${myArtist ? `
+                  <button onclick="app.navigate('my-gallery')" class="px-4 py-2.5 rounded-xl bg-leaf hover:bg-leaf-dark text-white text-xs sm:text-sm font-extrabold shadow-acnh-sm acnh-btn">
+                    🎨 내 전시장 가기
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- 필터 바 -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button onclick="app.lobbyFilter='all'; app.renderCurrentView();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border acnh-btn ${this.lobbyFilter === 'all' ? 'bg-wood text-white border-wood' : 'bg-white text-ink border-[#DECBA8]'}">
+                  전체 작가 (${this.classData.artists.length})
+                </button>
+                <button onclick="app.lobbyFilter='has_art'; app.renderCurrentView();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border acnh-btn ${this.lobbyFilter === 'has_art' ? 'bg-wood text-white border-wood' : 'bg-white text-ink border-[#DECBA8]'}">
+                  작품 전시 중
+                </button>
+              </div>
+              <span class="text-xs text-ink/60">건물 층수: ${totalFloors}층 규모</span>
+            </div>
+
+            <!-- 전시장 목록 또는 빈 상태(샘플 없음) -->
+            ${artists.length === 0 ? `
+              <div class="acnh-card p-10 sm:p-14 text-center">
+                <div class="text-5xl mb-3">🍃</div>
+                <h2 class="text-xl font-extrabold text-ink mb-2">아직 등록된 작가가 없어요!</h2>
+                <p class="text-sm text-ink/65 max-w-md mx-auto mb-6">
+                  이 미술관은 처음 시작할 때 예시 작품이나 작가가 비어 있습니다.<br/>
+                  첫 번째 작가가 되어 나만의 캐릭터와 전시관을 만들어 보세요!
+                </p>
+                <button onclick="app.openNewArtistModal()" class="px-6 py-3 rounded-2xl bg-leaf hover:bg-leaf-dark text-white font-extrabold text-sm shadow-acnh-sm acnh-btn">
+                  ➕ 새 작가 등록하기
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                ${artists.map((artist, idx) => {
+                  const floorNum = Math.floor(idx / floorSize) + 1;
+                  const artworks = this.classData.artworks.filter(w => w.artistId === artist.id);
+                  const gbCount = this.classData.guestbook.filter(g => g.targetArtistId === artist.id).length;
+                  const isMine = artist.id === this.myArtistId;
+                  const previewArt = artworks[0];
+
+                  return `
+                    <div class="acnh-card overflow-hidden flex flex-col justify-between transition hover:-translate-y-1">
+                      <div>
+                        <!-- 상단 썸네일 영역 -->
+                        <div class="h-36 bg-cream border-b-2 border-[#EADBC7] relative flex items-center justify-center overflow-hidden">
+                          ${previewArt ? `
+                            <img src="${previewArt.imageData}" alt="${this.escapeHtml(previewArt.title)}" class="w-full h-full object-cover opacity-85" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+                          ` : `
+                            <div class="text-xs font-semibold text-ink/45">아직 걸린 작품이 없어요</div>
+                          `}
+
+                          <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-[11px] font-extrabold text-wood-dark shadow-xs">
+                            ${floorNum}층 전시관
+                          </span>
+
+                          ${isMine ? `
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-leaf text-white text-[11px] font-extrabold shadow-xs">
+                              내 전시장
+                            </span>
+                          ` : ''}
+                        </div>
+
+                        <!-- 캐릭터 & 작가 정보 -->
+                        <div class="p-4">
+                          <div class="flex items-center gap-3 -mt-10 mb-2.5">
+                            <div class="w-16 h-16 rounded-2xl overflow-hidden border-3 border-white shadow-acnh-sm bg-white shrink-0">
+                              ${renderCharacterSVG(artist.character)}
+                            </div>
+                            <div class="pt-7 min-w-0">
+                              <h3 class="font-extrabold text-base text-ink truncate">${this.escapeHtml(artist.name)}</h3>
+                              <p class="text-xs font-semibold text-wood-dark truncate">${this.escapeHtml(artist.exhibitionTitle)}</p>
+                            </div>
+                          </div>
+
+                          <p class="text-xs text-ink/70 line-clamp-2 min-h-[2rem]">
+                            ${this.escapeHtml(artist.bio || '우리 반 미술관에 놀러 오세요!')}
+                          </p>
+
+                          <div class="flex items-center gap-2 mt-3 text-[11px] font-bold text-ink/75">
+                            <span class="px-2.5 py-1 rounded-lg bg-cream border border-[#E5D4BC]">🖼️ 작품 ${artworks.length}개</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-cream border border-[#E5D4BC]">💌 방명록 ${gbCount}개</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="px-4 pb-4 pt-1">
+                        ${isMine ? `
+                          <button onclick="app.navigate('my-gallery')" class="w-full py-2.5 rounded-xl bg-leaf hover:bg-leaf-dark text-white text-xs font-extrabold acnh-btn">
+                            🎨 내 전시장 꾸미기 & 보기
+                          </button>
+                        ` : `
+                          <button onclick="app.navigate('visit-gallery', '${artist.id}')" class="w-full py-2.5 rounded-xl bg-wood hover:bg-wood-dark text-white text-xs font-extrabold acnh-btn">
+                            🚪 전시장 입장 & 방명록 남기기
+                          </button>
+                        `}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // 뷰 4 & 5: 전시장 공간 (내 전시장 꾸미기/전시 vs 다른 친구 전시장 감상/방명록)
+      // -----------------------------------------------------------------------
+      renderGalleryView({ isMine, artistId }) {
+        const targetArtist = isMine
+          ? this.getMyArtist()
+          : this.classData.artists.find(a => a.id === artistId);
+
+        if (!targetArtist) {
+          return `
+            <div class="acnh-card p-8 text-center">
+              <div class="text-4xl mb-2">🌿</div>
+              <h2 class="text-lg font-extrabold text-ink mb-2">
+                ${isMine ? '아직 등록된 내 작가 프로필이 없습니다.' : '해당 전시관을 찾을 수 없습니다.'}
+              </h2>
+              <p class="text-sm text-ink/65 mb-5">
+                ${isMine ? "'➕ 새 작가 등록'을 통해 나만의 캐릭터와 전시관을 만들어 보세요!" : '다른 친구의 전시관으로 이동하거나 로비로 돌아가세요.'}
+              </p>
+              <div class="flex justify-center gap-2">
+                ${isMine ? `<button onclick="app.openNewArtistModal()" class="px-5 py-2.5 rounded-xl bg-leaf text-white text-sm font-bold acnh-btn">➕ 새 작가 등록</button>` : ''}
+                <button onclick="app.navigate('lobby')" class="px-5 py-2.5 rounded-xl bg-parchment text-ink text-sm font-bold acnh-btn">🏛️ 로비로 돌아가기</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const wallTheme = WALL_THEMES.find(w => w.id === targetArtist.wallTheme) || WALL_THEMES[0];
+        const artistArtworks = this.classData.artworks.filter(w => w.artistId === targetArtist.id);
+        const guestbookEntries = this.classData.guestbook
+          .filter(g => g.targetArtistId === targetArtist.id)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        // 본인 전시장 여부 판별 (요구사항: 학생들은 '본인 전시회 제외' 다른 전시회에 입장해 방명록 작성)
+        const isOwnExhibition = this.myArtistId && targetArtist.id === this.myArtistId;
+        const canWriteGuestbook = !isOwnExhibition;
+
+        // 6개 벽면 슬롯 구성 (슬롯 1~6)
+        const slots = [1, 2, 3, 4, 5, 6].map(slotNum => {
+          const found = artistArtworks.find(w => Number(w.slotIndex) === slotNum);
+          return { slotNum, artwork: found || null };
+        });
+
+        const currentWriter = this.getMyArtist();
+
+        return `
+          <div class="space-y-6">
+            <!-- 상단 이동 & 작가 헤더 -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button onclick="app.navigate('lobby')" class="px-4 py-2 rounded-xl bg-white hover:bg-parchment text-xs sm:text-sm font-bold text-ink border border-[#DECBA8] shadow-xs acnh-btn">
+                ← 미술관 로비로 돌아가기
+              </button>
+
+              ${isMine ? `
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="app.openEditArtistModal('${targetArtist.id}')" class="px-3.5 py-2 rounded-xl bg-parchment hover:bg-[#E4D1B4] text-xs sm:text-sm font-bold text-ink border border-[#D5C0A0] acnh-btn">
+                    🧸 캐릭터/정보 수정
+                  </button>
+                  <button onclick="app.openNewArtworkModal()" class="px-4 py-2 rounded-xl bg-leaf hover:bg-leaf-dark text-white text-xs sm:text-sm font-extrabold shadow-acnh-sm acnh-btn">
+                    🖼️ 새 작품 올리기
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 작가 프로필 & 벽지 선택 바 -->
+            <div class="acnh-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-3xl overflow-hidden border-3 border-white shadow-acnh-sm shrink-0">
+                  ${renderCharacterSVG(targetArtist.character)}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${isOwnExhibition ? 'bg-leaf-light text-leaf-dark' : 'bg-amber-100 text-amber-900'}">
+                      ${isOwnExhibition ? '내 전시관' : '친구 전시관 감상 중'}
+                    </span>
+                    <span class="text-xs font-bold text-ink/60">작가: ${this.escapeHtml(targetArtist.name)}</span>
+                  </div>
+                  <h1 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">${this.escapeHtml(targetArtist.exhibitionTitle)}</h1>
+                  <p class="text-xs sm:text-sm text-ink/70 mt-0.5">${this.escapeHtml(targetArtist.bio || '')}</p>
+                </div>
+              </div>
+
+              ${isMine ? `
+                <div class="bg-cream p-3 rounded-2xl border border-[#E5D4BC]">
+                  <div class="text-[11px] font-bold text-ink/70 mb-1.5">전시장 벽지 테마 바꾸기</div>
+                  <div class="flex items-center gap-1.5">
+                    ${WALL_THEMES.map(wt => `
+                      <button onclick="app.changeWallTheme('${targetArtist.id}', '${wt.id}')" title="${wt.name}" class="w-7 h-7 rounded-full border-2 transition ${targetArtist.wallTheme === wt.id ? 'border-ink scale-110' : 'border-white'} shadow-xs" style="background:${wt.swatch}"></button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 전시장 벽면(6개 슬롯) -->
+            <section class="rounded-3xl border-4 border-[#B88B5A] shadow-acnh overflow-hidden ${wallTheme.cssClass} p-4 sm:p-8">
+              <div class="flex items-center justify-between mb-5 bg-white/80 backdrop-blur-xs px-4 py-2.5 rounded-2xl border border-white">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-ink">
+                  <span>🏛️</span>
+                  <span>전시 벽면 (${artistArtworks.length} / 6 슬롯 전시 중)</span>
+                </div>
+                <span class="text-[11px] sm:text-xs text-ink/65">작품을 클릭하면 크게 감상할 수 있어요</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                ${slots.map(({ slotNum, artwork }) => {
+                  if (artwork) {
+                    const frameObj = FRAME_STYLES.find(f => f.id === artwork.frameStyle) || FRAME_STYLES[0];
+                    return `
+                      <div class="flex flex-col items-center">
+                        <div class="text-[11px] font-bold text-ink/60 mb-1.5 bg-white/75 px-2.5 py-0.5 rounded-full">
+                          벽면 슬롯 #${slotNum} · ${frameObj.name}
+                        </div>
+
+                        <!-- 액자 -->
+                        <div onclick="app.openArtworkDetailModal('${artwork.id}')" class="cursor-pointer ${frameObj.frameClass} rounded-md p-2.5 bg-white w-full max-w-[300px] aspect-[4/3] flex items-center justify-center overflow-hidden transition transform hover:scale-[1.02]">
+                          <img src="${artwork.imageData}" alt="${this.escapeHtml(artwork.title)}" class="w-full h-full object-contain" />
+                        </div>
+
+                        <!-- 액자 밑 작품 제목 & 작품 설명 명패 -->
+                        <div class="mt-3 w-full max-w-[300px] bg-[#FFFDF9]/95 border-2 border-[#D8C3A5] rounded-2xl p-3.5 shadow-sm">
+                          <div class="font-extrabold text-sm text-ink text-center truncate">
+                            ${this.escapeHtml(artwork.title)}
+                          </div>
+                          ${artwork.description ? `
+                            <p class="text-xs text-ink/75 mt-1.5 line-clamp-2 text-center leading-relaxed">
+                              ${this.escapeHtml(artwork.description)}
+                            </p>
+                          ` : ''}
+                          ${isMine ? `
+                            <div class="mt-2.5 pt-2 border-t border-[#EFE2CE] flex justify-center gap-2">
+                              <button onclick="app.openEditArtworkModal('${artwork.id}')" class="px-2.5 py-1 rounded-lg bg-parchment hover:bg-[#E4D1B4] text-[11px] font-bold text-ink acnh-btn">
+                                ✏️ 수정/위치
+                              </button>
+                              <button onclick="app.deleteArtwork('${artwork.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700 acnh-btn">
+                                🗑️ 내리기
+                              </button>
+                            </div>
+                          ` : ''}
+                        </div>
+                      </div>
+                    `;
+                  } else {
+                    return `
+                      <div class="flex flex-col items-center justify-between min-h-[250px] p-4 rounded-2xl border-2 border-dashed border-ink/25 bg-white/45">
+                        <span class="text-xs font-bold text-ink/55">벽면 슬롯 #${slotNum}</span>
+                        <div class="text-center my-4">
+                          <div class="text-2xl opacity-50 mb-1">🖼️</div>
+                          <p class="text-xs font-semibold text-ink/55">비어 있는 벽면</p>
+                        </div>
+                        ${isMine ? `
+                          <button onclick="app.openNewArtworkModal(${slotNum})" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-leaf-light text-xs font-bold text-leaf-dark border border-leaf/40 acnh-btn">
+                            + 이 위치에 걸기
+                          </button>
+                        ` : `
+                          <span class="text-[11px] text-ink/40">작품 대기 중</span>
+                        `}
+                      </div>
+                    `;
+                  }
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- 방명록 섹션 (본인 전시회 제외 다른 전시회에서만 작성 가능) -->
+            <section class="acnh-card p-5 sm:p-7">
+              <div class="flex items-center justify-between border-b border-[#EADBC7] pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">💌</span>
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-ink">전시장 방명록 (${guestbookEntries.length})</h2>
+                    <p class="text-xs text-ink/60">친구 전시장을 둘러본 뒤 따뜻한 감상평과 느낀 점을 남겨주세요!</p>
+                  </div>
+                </div>
+              </div>
+
+              ${canWriteGuestbook ? `
+                <div class="bg-cream rounded-2xl p-4 border-2 border-[#E5D4BC] mb-6">
+                  <div class="flex items-center gap-2 mb-2.5 text-xs font-bold text-ink">
+                    ${currentWriter ? `
+                      <span class="w-6 h-6 rounded-full overflow-hidden inline-flex border border-white">${renderCharacterSVG(currentWriter.character)}</span>
+                      <span><strong>${this.escapeHtml(currentWriter.name)}</strong> 작가로 방명록 남기기</span>
+                    ` : `
+                      <span class="text-terracotta">⚠️ 방명록을 남기려면 먼저 '➕ 새 작가 등록'을 해주세요!</span>
+                      <button onclick="app.openNewArtistModal()" class="ml-auto px-3 py-1 rounded-lg bg-leaf text-white text-xs font-bold acnh-btn">➕ 새 작가 등록</button>
+                    `}
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="guestbookInput" type="text" maxlength="160" ${currentWriter ? '' : 'disabled'} placeholder="${this.escapeHtml(targetArtist.name)}님의 전시회 어땠나요? 느낀 점을 적어주세요!" class="flex-1 rounded-xl border-2 border-[#DECBA8] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-leaf disabled:bg-gray-100" />
+                    <button onclick="app.submitGuestbook('${targetArtist.id}')" ${currentWriter ? '' : 'disabled'} class="px-5 py-2.5 rounded-xl bg-leaf hover:bg-leaf-dark disabled:opacity-40 text-white text-sm font-extrabold shadow-acnh-sm acnh-btn">
+                      ✍️ 방명록 남기기
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <div class="bg-leaf-light/50 border border-leaf/40 rounded-2xl p-4 mb-6 text-xs sm:text-sm text-leaf-dark font-semibold flex items-center gap-2.5">
+                  <span class="text-xl">🏡</span>
+                  <span>이곳은 <strong>내 전시관</strong>입니다. 방명록은 다른 친구들의 전시관에 방문했을 때 남길 수 있어요!</span>
+                </div>
+              `}
+
+              <!-- 방명록 목록 -->
+              ${guestbookEntries.length === 0 ? `
+                <div class="py-8 text-center text-sm text-ink/55 bg-cream rounded-2xl border border-dashed border-[#DECBA8]">
+                  아직 남겨진 방명록이 없습니다. 첫 번째 방명록을 남겨보세요!
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  ${guestbookEntries.map(entry => `
+                    <div class="p-4 rounded-2xl bg-cream border border-[#E5D4BC] flex items-start gap-3">
+                      <div class="w-11 h-11 rounded-2xl overflow-hidden border-2 border-white shadow-xs shrink-0">
+                        ${renderCharacterSVG(entry.authorCharacter)}
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-extrabold text-sm text-ink truncate">${this.escapeHtml(entry.authorName)}</span>
+                          <span class="text-[11px] text-ink/45 shrink-0">${this.formatTime(entry.createdAt)}</span>
+                        </div>
+                        <p class="text-sm text-ink/85 mt-1 break-words leading-relaxed">${this.escapeHtml(entry.message)}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </section>
+          </div>
+        `;
+      }
+
+      async changeWallTheme(artistId, themeId) {
+        const artist = this.classData.artists.find(a => a.id === artistId);
+        if (!artist) return;
+        artist.wallTheme = themeId;
+        await this.persistClassData();
+        this.showToast('전시장 벽지가 변경되었습니다!', 'success');
+      }
+
+      async submitGuestbook(targetArtistId) {
+        const writer = this.getMyArtist();
+        if (!writer) {
+          this.showToast('먼저 새 작가 등록을 해주세요!', 'warn');
+          return;
+        }
+        if (writer.id === targetArtistId) {
+          this.showToast('본인 전시관에는 방명록을 남길 수 없습니다.', 'warn');
+          return;
+        }
+        const input = document.getElementById('guestbookInput');
+        const msg = (input ? input.value : '').trim();
+        if (!msg) {
+          this.showToast('방명록 내용을 입력해주세요!', 'warn');
+          return;
+        }
+
+        this.classData.guestbook.push({
+          id: 'gb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          targetArtistId,
+          authorArtistId: writer.id,
+          authorName: writer.name,
+          authorCharacter: writer.character,
+          message: msg,
+          createdAt: Date.now()
+        });
+
+        await this.persistClassData();
+        this.showToast('방명록이 등록되었습니다!', 'success');
+      }
+
+      // -----------------------------------------------------------------------
+      // 모달 2: 새 작가 등록 & 동물의 숲 캐릭터 커스터마이저 로직
+      // -----------------------------------------------------------------------
+      openNewArtistModal() {
+        this.editingArtistId = null;
+        this.tempCharacter = getDefaultCharacter();
+        document.getElementById('artistModalTitle').textContent = '➕ 새 작가 등록 & 나만의 캐릭터 꾸미기';
+        document.getElementById('artistNameInput').value = '';
+        document.getElementById('exhibitionTitleInput').value = '';
+        document.getElementById('artistBioInput').value = '';
+        this.renderCharacterCustomizerUI();
+        document.getElementById('artistModal').classList.remove('hidden');
+      }
+
+      openEditArtistModal(artistId) {
+        const artist = this.classData.artists.find(a => a.id === artistId);
+        if (!artist) return;
+        this.editingArtistId = artist.id;
+        this.tempCharacter = { ...getDefaultCharacter(), ...(artist.character || {}) };
+        document.getElementById('artistModalTitle').textContent = '🧸 내 캐릭터 & 전시관 정보 수정';
+        document.getElementById('artistNameInput').value = artist.name || '';
+        document.getElementById('exhibitionTitleInput').value = artist.exhibitionTitle || '';
+        document.getElementById('artistBioInput').value = artist.bio || '';
+        this.renderCharacterCustomizerUI();
+        document.getElementById('artistModal').classList.remove('hidden');
+      }
+
+      closeArtistModal() {
+        document.getElementById('artistModal').classList.add('hidden');
+      }
+
+      randomizeCharacter() {
+        const next = {};
+        Object.keys(CHAR_OPTIONS).forEach(key => {
+          const arr = CHAR_OPTIONS[key].items;
+          next[key] = arr[Math.floor(Math.random() * arr.length)].id;
+        });
+        this.tempCharacter = next;
+        this.renderCharacterCustomizerUI();
+      }
+
+      selectCharOption(categoryKey, optionId) {
+        this.tempCharacter[categoryKey] = optionId;
+        this.renderCharacterCustomizerUI();
+      }
+
+      renderCharacterCustomizerUI() {
+        const preview = document.getElementById('charPreviewContainer');
+        if (preview) {
+          preview.innerHTML = renderCharacterSVG(this.tempCharacter);
+        }
+
+        const grid = document.getElementById('charOptionsGrid');
+        if (!grid) return;
+
+        grid.innerHTML = Object.keys(CHAR_OPTIONS).map(catKey => {
+          const cat = CHAR_OPTIONS[catKey];
+          const currentVal = this.tempCharacter[catKey];
+          return `
+            <div class="bg-cream/80 p-3 rounded-2xl border border-[#EADBC7]">
+              <div class="text-xs font-extrabold text-ink mb-2">${cat.label}</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${cat.items.map(item => {
+                  const active = currentVal === item.id;
+                  const swatchHtml = item.color && item.color !== 'transparent'
+                    ? `<span class="w-3 h-3 rounded-full border border-black/20 inline-block mr-1" style="background:${item.color}"></span>`
+                    : '';
+                  return `
+                    <button type="button" onclick="app.selectCharOption('${catKey}', '${item.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition acnh-btn inline-flex items-center ${active ? 'bg-leaf text-white border-leaf shadow-xs' : 'bg-white text-ink border-[#DECBA8] hover:bg-parchment'}">
+                      ${swatchHtml}
+                      <span>${item.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async saveArtistProfile() {
+        const name = (document.getElementById('artistNameInput').value || '').trim();
+        const exTitle = (document.getElementById('exhibitionTitleInput').value || '').trim();
+        const bio = (document.getElementById('artistBioInput').value || '').trim();
+
+        if (!name) {
+          this.showToast('작가 이름을 입력해주세요!', 'warn');
+          return;
+        }
+        if (!exTitle) {
+          this.showToast('내 전시관 이름을 입력해주세요!', 'warn');
+          return;
+        }
+
+        if (this.editingArtistId) {
+          const artist = this.classData.artists.find(a => a.id === this.editingArtistId);
+          if (artist) {
+            artist.name = name;
+            artist.exhibitionTitle = exTitle;
+            artist.bio = bio;
+            artist.character = { ...this.tempCharacter };
+            // 기존 작품의 작가명도 동기화
+            this.classData.artworks.forEach(w => {
+              if (w.artistId === artist.id) w.artistName = name;
+            });
+          }
+          this.myArtistId = this.editingArtistId;
+          this.saveSessionState();
+          await this.persistClassData();
+          this.closeArtistModal();
+          this.showToast('캐릭터와 전시관 정보가 저장되었습니다!', 'success');
+        } else {
+          const newId = 'artist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          const newArtist = {
+            id: newId,
+            name,
+            exhibitionTitle: exTitle,
+            bio,
+            wallTheme: 'warm',
+            character: { ...this.tempCharacter },
+            createdAt: Date.now()
+          };
+          this.classData.artists.push(newArtist);
+          this.myArtistId = newId;
+          this.role = 'student';
+          this.saveSessionState();
+          await this.persistClassData();
+          this.closeArtistModal();
+          this.navigate('my-gallery');
+          this.showToast(`'${name}' 작가님의 전시관이 열렸습니다! 작품을 걸어보세요.`, 'success');
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 모달 3: 작품 업로드(카메라/사진) & 액자 선택 & 벽면 슬롯 배치
+      // -----------------------------------------------------------------------
+      openNewArtworkModal(defaultSlot = null) {
+        const myArtist = this.getMyArtist();
+        if (!myArtist) {
+          this.showToast('먼저 새 작가 등록을 해주세요!', 'warn');
+          this.openNewArtistModal();
+          return;
+        }
+
+        // 비어 있는 첫 번째 슬롯 자동 선택
+        const usedSlots = new Set(
+          this.classData.artworks.filter(w => w.artistId === myArtist.id).map(w => Number(w.slotIndex))
+        );
+        let chosenSlot = defaultSlot;
+        if (!chosenSlot) {
+          chosenSlot = [1, 2, 3, 4, 5, 6].find(s => !usedSlots.has(s)) || 1;
+        }
+
+        this.tempArtwork = {
+          editingId: null,
+          imageData: '',
+          frameStyle: 'wood',
+          slotIndex: chosenSlot,
+          title: '',
+          description: ''
+        };
+
+        document.getElementById('artworkModalTitle').textContent = '🖼️ 새 작품 올리기 & 액자 설치';
+        document.getElementById('artworkTitleInput').value = '';
+        document.getElementById('artworkDescInput').value = '';
+        document.getElementById('cameraFileInput').value = '';
+        document.getElementById('galleryFileInput').value = '';
+
+        this.renderArtworkModalControls();
+        document.getElementById('artworkModal').classList.remove('hidden');
+      }
+
+      openEditArtworkModal(artworkId) {
+        const art = this.classData.artworks.find(w => w.id === artworkId);
+        if (!art) return;
+
+        this.tempArtwork = {
+          editingId: art.id,
+          imageData: art.imageData,
+          frameStyle: art.frameStyle || 'wood',
+          slotIndex: Number(art.slotIndex) || 1,
+          title: art.title || '',
+          description: art.description || ''
+        };
+
+        document.getElementById('artworkModalTitle').textContent = '✏️ 작품 액자 / 위치 / 캡션 수정';
+        document.getElementById('artworkTitleInput').value = this.tempArtwork.title;
+        document.getElementById('artworkDescInput').value = this.tempArtwork.description;
+
+        this.renderArtworkModalControls();
+        document.getElementById('artworkModal').classList.remove('hidden');
+      }
+
+      closeArtworkModal() {
+        document.getElementById('artworkModal').classList.add('hidden');
+      }
+
+      handleArtworkFileChange(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            // 캔버스로 최대 900px 리사이징 및 JPEG 압축 (실시간 동기화/저장 속도 최적화)
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            this.tempArtwork.imageData = canvas.toDataURL('image/jpeg', 0.82);
+            this.renderArtworkModalControls();
+            this.showToast('작품 사진이 준비되었습니다!', 'success');
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      selectFrameStyle(frameId) {
+        this.tempArtwork.frameStyle = frameId;
+        this.renderArtworkModalControls();
+      }
+
+      selectSlotIndex(slotNum) {
+        this.tempArtwork.slotIndex = slotNum;
+        this.renderArtworkModalControls();
+      }
+
+      renderArtworkModalControls() {
+        const frameObj = FRAME_STYLES.find(f => f.id === this.tempArtwork.frameStyle) || FRAME_STYLES[0];
+        const previewFrame = document.getElementById('artworkPreviewFrame');
+        const previewImg = document.getElementById('artworkPreviewImg');
+        const previewPlaceholder = document.getElementById('artworkPreviewPlaceholder');
+        const badge = document.getElementById('selectedFrameBadge');
+
+        if (previewFrame) {
+          previewFrame.className = `${frameObj.frameClass} rounded-md p-2.5 bg-white max-w-[260px] w-full aspect-[4/3] flex items-center justify-center overflow-hidden transition`;
+        }
+        if (this.tempArtwork.imageData) {
+          previewImg.src = this.tempArtwork.imageData;
+          previewImg.classList.remove('hidden');
+          previewPlaceholder.classList.add('hidden');
+        } else {
+          previewImg.classList.add('hidden');
+          previewPlaceholder.classList.remove('hidden');
+        }
+        if (badge) {
+          badge.textContent = `선택된 액자: ${frameObj.name}`;
+        }
+
+        // 액자 스타일 버튼 목록
+        const frameGrid = document.getElementById('frameSelectorGrid');
+        if (frameGrid) {
+          frameGrid.innerHTML = FRAME_STYLES.map(f => {
+            const active = f.id === this.tempArtwork.frameStyle;
+            return `
+              <button type="button" onclick="app.selectFrameStyle('${f.id}')" class="p-2.5 rounded-xl border-2 text-left transition acnh-btn ${active ? 'border-leaf bg-leaf-light/50' : 'border-[#E5D4BC] bg-white hover:bg-cream'}">
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-xs border border-black/20 shrink-0" style="background:${f.badgeColor}"></span>
+                  <span class="text-xs font-extrabold text-ink truncate">${f.name}</span>
+                </div>
+                <div class="text-[10px] text-ink/60 mt-0.5 truncate">${f.desc}</div>
+              </button>
+            `;
+          }).join('');
+        }
+
+        // 벽면 슬롯 1~6 버튼 목록
+        const myArtist = this.getMyArtist();
+        const myArts = myArtist ? this.classData.artworks.filter(w => w.artistId === myArtist.id) : [];
+        const slotGrid = document.getElementById('slotSelectorGrid');
+        if (slotGrid) {
+          slotGrid.innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
+            const active = Number(this.tempArtwork.slotIndex) === num;
+            const occupant = myArts.find(w => Number(w.slotIndex) === num && w.id !== this.tempArtwork.editingId);
+            return `
+              <button type="button" onclick="app.selectSlotIndex(${num})" class="p-2 rounded-xl border-2 text-center transition acnh-btn ${active ? 'border-wood bg-wood-light/30 font-extrabold' : 'border-[#E5D4BC] bg-white hover:bg-cream'}">
+                <div class="text-xs font-bold text-ink">슬롯 #${num}</div>
+                <div class="text-[10px] truncate ${occupant ? 'text-terracotta font-semibold' : 'text-leaf-dark'}">
+                  ${occupant ? `교체: ${this.escapeHtml(occupant.title)}` : '비어 있음'}
+                </div>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      async saveArtwork() {
+        const myArtist = this.getMyArtist();
+        if (!myArtist) return;
+
+        const title = (document.getElementById('artworkTitleInput').value || '').trim();
+        const desc = (document.getElementById('artworkDescInput').value || '').trim();
+
+        if (!this.tempArtwork.imageData) {
+          this.showToast('카메라로 찍거나 그림 파일을 선택해주세요!', 'warn');
+          return;
+        }
+        if (!title) {
+          this.showToast('작품 제목을 입력해주세요!', 'warn');
+          return;
+        }
+
+        const slotNum = Number(this.tempArtwork.slotIndex) || 1;
+
+        // 같은 슬롯에 이미 내 다른 작품이 있다면 슬롯 충돌 방지(비어있는 슬롯으로 이동하거나 덮어쓰기)
+        const existingInSlot = this.classData.artworks.find(
+          w => w.artistId === myArtist.id && Number(w.slotIndex) === slotNum && w.id !== this.tempArtwork.editingId
+        );
+        if (existingInSlot) {
+          // 기존 작품을 다른 빈 슬롯으로 옮기거나 제거
+          const used = new Set(this.classData.artworks.filter(w => w.artistId === myArtist.id && w.id !== existingInSlot.id).map(w => Number(w.slotIndex)));
+          used.add(slotNum);
+          const freeSlot = [1, 2, 3, 4, 5, 6].find(s => !used.has(s));
+          if (freeSlot) {
+            existingInSlot.slotIndex = freeSlot;
+          } else {
+            this.classData.artworks = this.classData.artworks.filter(w => w.id !== existingInSlot.id);
+          }
+        }
+
+        if (this.tempArtwork.editingId) {
+          const target = this.classData.artworks.find(w => w.id === this.tempArtwork.editingId);
+          if (target) {
+            target.title = title;
+            target.description = desc;
+            target.imageData = this.tempArtwork.imageData;
+            target.frameStyle = this.tempArtwork.frameStyle;
+            target.slotIndex = slotNum;
+          }
+          await this.persistClassData();
+          this.closeArtworkModal();
+          this.showToast('작품 정보가 수정되었습니다!', 'success');
+        } else {
+          this.classData.artworks.push({
+            id: 'art_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            artistId: myArtist.id,
+            artistName: myArtist.name,
+            title,
+            description: desc,
+            imageData: this.tempArtwork.imageData,
+            frameStyle: this.tempArtwork.frameStyle,
+            slotIndex: slotNum,
+            createdAt: Date.now()
+          });
+          await this.persistClassData();
+          this.closeArtworkModal();
+          this.showToast(`'${title}' 작품이 벽면 슬롯 #${slotNum}에 걸렸습니다!`, 'success');
+        }
+      }
+
+      async deleteArtwork(artworkId) {
+        this.classData.artworks = this.classData.artworks.filter(w => w.id !== artworkId);
+        await this.persistClassData();
+        this.showToast('작품을 벽면에서 내렸습니다.', 'info');
+      }
+
+      // -----------------------------------------------------------------------
+      // 모달 4: 작품 상세 감상 모달
+      // -----------------------------------------------------------------------
+      openArtworkDetailModal(artworkId) {
+        const art = this.classData.artworks.find(w => w.id === artworkId);
+        if (!art) return;
+
+        const frameObj = FRAME_STYLES.find(f => f.id === art.frameStyle) || FRAME_STYLES[0];
+        document.getElementById('detailArtistTag').textContent = `작가: ${art.artistName} · ${frameObj.name}`;
+        document.getElementById('detailFrameBox').className = `${frameObj.frameClass} p-3 sm:p-4 bg-white rounded-md max-w-lg w-full flex items-center justify-center mb-5`;
+        document.getElementById('detailImg').src = art.imageData;
+        document.getElementById('detailTitle').textContent = art.title;
+        document.getElementById('detailDesc').textContent = art.description || '작품 설명이 아직 적히지 않았습니다.';
+        document.getElementById('detailMeta').innerHTML = `
+          <span>벽면 슬롯 #${art.slotIndex}</span>
+          <span>${this.formatTime(art.createdAt)}</span>
+        `;
+
+        const actionsBox = document.getElementById('detailOwnerActions');
+        if (this.myArtistId && art.artistId === this.myArtistId) {
+          actionsBox.innerHTML = `
+            <button onclick="app.closeArtworkDetailModal(); app.openEditArtworkModal('${art.id}');" class="px-4 py-2 rounded-xl bg-parchment hover:bg-[#E4D1B4] text-xs font-bold text-ink acnh-btn">
+              ✏️ 수정하기
+            </button>
+          `;
+        } else {
+          actionsBox.innerHTML = '';
+        }
+
+        document.getElementById('artworkDetailModal').classList.remove('hidden');
+      }
+
+      closeArtworkDetailModal() {
+        document.getElementById('artworkDetailModal').classList.add('hidden');
+      }
+
+      // -----------------------------------------------------------------------
+      // 유틸리티: XSS 방지, 날짜 포맷, 토스트 메시지
+      // -----------------------------------------------------------------------
+      escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      formatTime(ts) {
+        if (!ts) return '';
+        try {
+          const d = new Date(ts);
+          return d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const styles = {
+          success: 'bg-leaf-dark text-white border-leaf',
+          warn: 'bg-amber-600 text-white border-amber-700',
+          error: 'bg-rose-600 text-white border-rose-700',
+          info: 'bg-ink text-white border-wood-dark'
+        };
+
+        const toast = document.createElement('div');
+        toast.className = `px-4 py-3 rounded-2xl border-2 shadow-acnh text-xs sm:text-sm font-bold transition-all ${styles[type] || styles.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 250);
+        }, 3000);
+      }
+    }
+
+    // 앱 인스턴스 시작
+    const app = new ClassroomGalleryApp();
+  </script>
+</body>
+</html>
